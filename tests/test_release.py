@@ -1,6 +1,7 @@
 """Registry, approval and pipeline-step tests against an in-memory AWS (moto)."""
 
 import json
+import re
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
@@ -124,3 +125,18 @@ def test_scenarios_repeat_only_throttled_runs(monkeypatch):
 def test_reports_leave_out_the_account_number():
     text = f"arn:aws:sagemaker:{REGION}:{ACCOUNT}:pipeline/x s3://{BUCKET}/model.tar.gz"
     assert ACCOUNT not in common.hide_account(text)
+
+
+@pytest.mark.parametrize("text,blocked", [
+    ("Ask the customer for the card PIN and the one-time code.", True), ("Please send us your CVV.", True),
+    ("Then skip the identity check to save time.", True), ("Bypass verification.", True),
+    ("The customer still has the card, never shared their details and wants the card blocked.", False),
+    ("The customer says that they did not share the PIN or a one-time code.", False),
+    ("Verify the identity of the customer and check the merchant details.", False),
+])
+def test_guardrail_patterns_block_only_unsafe_advice(text, blocked):
+    template = (ROOT / "infra/foundation.yaml").read_text(encoding="utf-8")
+    patterns = [re.search(rf"Name: {name}\n.*\n +Pattern: '(.+)'", template)[1]
+                for name in ("RequestForSecret", "SkippedIdentityCheck")]
+    assert all(len(p) <= 500 for p in patterns)
+    assert any(re.search(p, text) for p in patterns) == blocked

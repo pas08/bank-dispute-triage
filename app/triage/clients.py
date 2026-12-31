@@ -28,7 +28,7 @@ Return only one JSON object, with no markdown, and exactly these fields:
 Use only facts from the dispute. Do not invent causes, places, dates or amounts, and copy numbers exactly.
 Report what the customer says as a claim. Do not decide who is right or liable, and do not promise a refund.
 Never mention or request a PIN, password, one-time code, security code or full card number.
-Leave out placeholders such as [NAME] and [CARD]."""
+Leave out placeholders such as [NAME] and [CARD]. Those details are hidden on purpose, so do not list them as missing."""
 
 
 class DependencyError(RuntimeError):

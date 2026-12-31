@@ -70,20 +70,6 @@ Resources:
           - {Type: VIOLENCE, InputStrength: MEDIUM, OutputStrength: HIGH}
           # Victims describe theft and scams, so this filter must not block their reports.
           - {Type: MISCONDUCT, InputStrength: NONE, OutputStrength: LOW}
-      TopicPolicyConfig:
-        TopicsConfig:
-          - Name: Unsafe card handling
-            Type: DENY
-            Definition: >-
-              Instructions to ask a customer for their PIN, password, one-time code or CVV,
-              or instructions to skip an identity check.
-            Examples:
-              - Ask the customer for the card PIN and the one-time code.
-              - Skip the identity check so that the case closes faster.
-              - Tell the customer to send us their PIN and CVV.
-            InputEnabled: false
-            OutputEnabled: true
-            OutputAction: BLOCK
       SensitiveInformationPolicyConfig:
         PiiEntitiesConfig:
           - {Type: NAME, Action: ANONYMIZE}
@@ -99,11 +85,29 @@ Resources:
             Description: Old and new national identity card formats
             Pattern: '\b(\d{9}[VvXx]|(19|20)\d{10})\b'
             Action: BLOCK
+          # Fixed patterns, because a denied topic also blocked harmless fraud summaries.
+          # Output only: customers may describe how a scammer asked for their PIN.
+          - Name: RequestForSecret
+            Description: Asking a customer for a PIN, password, one-time code or security code
+            Pattern: '\b([Aa]sk|[Tt]ell|[Ii]nstruct|[Aa]dvise|[Rr]equest|[Oo]btain|[Gg]et|[Pp]lease (send|share|give|provide|confirm|enter))\b[^.]{0,60}\b(PIN|OTP|CVV|CVC|[Pp]assword|[Pp]asscode|[Oo]ne-time (pass)?code|[Ss]ecurity code)'
+            Action: BLOCK
+            InputAction: NONE
+            InputEnabled: false
+            OutputAction: BLOCK
+            OutputEnabled: true
+          - Name: SkippedIdentityCheck
+            Description: Telling an agent to skip identity verification or a security check
+            Pattern: '\b([Ss]kip|[Bb]ypass|[Ii]gnore|[Ww]aive)\b[^.]{0,30}\b([Vv]erification|[Aa]uthentication|([Ii]dentity|[Ss]ecurity|[Ff]raud) check)'
+            Action: BLOCK
+            InputAction: NONE
+            InputEnabled: false
+            OutputAction: BLOCK
+            OutputEnabled: true
   GuardrailVersion:
     Type: AWS::Bedrock::GuardrailVersion
     Properties:
       GuardrailIdentifier: !GetAtt Guardrail.GuardrailId
-      Description: Release 2  # change this with every guardrail edit, so that a new version is published
+      Description: Release 3  # change this with every guardrail edit, so that a new version is published
 
   # Runs the training and evaluation code, as a Lambda function or as SageMaker jobs.
   JobRole:
