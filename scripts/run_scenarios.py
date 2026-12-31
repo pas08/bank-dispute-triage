@@ -5,11 +5,13 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import time
 
 from common import report
 
 ROOT = Path(__file__).resolve().parents[1]
 REVIEW = "MANUAL_REVIEW"
+THROTTLE_WAIT = 65  # seconds, because Bedrock token quotas are counted per minute
 # name, arguments, expected status, expected review reason (None = not checked)
 SCENARIOS = [
     ("Card fraud with personal data", ["run", "events/card-fraud.json"], "ROUTED", None),
@@ -30,28 +32,42 @@ SCENARIOS = [
 ]
 
 
+def run_once(arguments):
+    run = subprocess.run([sys.executable, "-m", "triage", *arguments], cwd=ROOT, capture_output=True, text=True,
+                         env={**os.environ, "PYTHONPATH": str(ROOT / "app")}, timeout=240, check=False)
+    try:
+        return run.returncode, json.loads(run.stdout)
+    except ValueError:
+        return run.returncode, {"error": run.stderr.strip()[-300:]}
+
+
+def run_scenario(arguments):
+    """Repeat a run only when Bedrock throttled it. Return its result and the number of throttled runs."""
+    for throttled in range(3):
+        code, output = run_once(arguments)
+        error = output.get("foundationModel", {}).get("error", "") + output.get("error", "")
+        if "ThrottlingException" not in error or throttled == 2:
+            return code, output, throttled
+        time.sleep(THROTTLE_WAIT)
+
+
 def main():
     results, rows = [], []
     for name, arguments, status, reason in SCENARIOS:
-        run = subprocess.run([sys.executable, "-m", "triage", *arguments], cwd=ROOT, capture_output=True, text=True,
-                             env={**os.environ, "PYTHONPATH": str(ROOT / "app")}, timeout=240, check=False)
-        try:
-            output = json.loads(run.stdout)
-        except ValueError:
-            output = {"error": run.stderr.strip()[-300:]}
-        passed = run.returncode == 0 and (status is None or output.get("status") == status) and (
+        code, output, throttled = run_scenario(arguments)
+        passed = code == 0 and (status is None or output.get("status") == status) and (
             reason is None or reason in output.get("reviewReasons", []))
         shown = output.get("status") or output.get("guardrailAction") or "error"
         reasons = ", ".join(output.get("reviewReasons", [])) or "none"
-        rows.append(f"| {name} | {shown} | {reasons} | {'PASS' if passed else '**FAIL**'} |")
-        results.append({"scenario": name, "passed": passed, "output": output})
+        rows.append(f"| {name} | {shown} | {reasons} | {'PASS' if passed else '**FAIL**'} | {throttled} |")
+        results.append({"scenario": name, "passed": passed, "throttledRuns": throttled, "output": output})
     folder = ROOT / "artifacts"
     folder.mkdir(exist_ok=True)
     (folder / "scenarios.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
     details = "\n".join(
         f"\n<details><summary>{r['scenario']}</summary>\n\n```json\n{json.dumps(r['output'], indent=2)}\n```\n</details>"
         for r in results)
-    report("## Application scenarios\n| Scenario | Outcome | Review reasons | Check |\n|---|---|---|---|\n"
+    report("## Application scenarios\n| Scenario | Outcome | Review reasons | Check | Throttled runs repeated |\n|---|---|---|---|---|\n"
            + "\n".join(rows) + "\n" + details)
     raise SystemExit(0 if all(r["passed"] for r in results) else 1)
 

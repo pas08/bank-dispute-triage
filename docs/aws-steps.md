@@ -20,14 +20,14 @@ Paste this in CloudShell:
 
 ```bash
 aws bedrock-runtime converse --region ap-south-1 --model-id qwen.qwen3-next-80b-a3b \
-  --messages '[{"role":"user","content":[{"text":"Say hello"}]}]' --query output.message.content
+  --messages '[{"role":"user","content":[{"text":"Say hello"}]}]' --inference-config maxTokens=100 --query output.message.content
 ```
 
 A greeting means that it works. If you get an error, try the second model:
 
 ```bash
 aws bedrock-runtime converse --region ap-south-1 --model-id global.amazon.nova-2-lite-v1:0 \
-  --messages '[{"role":"user","content":[{"text":"Say hello"}]}]' --query output.message.content
+  --messages '[{"role":"user","content":[{"text":"Say hello"}]}]' --inference-config maxTokens=100 --query output.message.content
 ```
 
 If only the second model answers, change `BEDROCK_MODEL_ID` in `config/aws.env` to its name before step 3.
@@ -126,4 +126,4 @@ Type `dispute-triage` when it asks. If you see an error, run it again after a mi
 | `ROLLBACK_COMPLETE` during step 3 | Run `aws cloudformation delete-stack --stack-name dispute-triage-foundation`, wait a minute, and repeat step 3 |
 | `An earlier first deployment failed` | Run the delete command that the message shows, wait a minute, and deploy again |
 | `ResourceLimitExceeded` | Use `lambda` in workflow 2 and `serverless` in workflow 3 |
-| `foundation_model_unavailable` in a normal run | Repeat step 2. To use another model, change `BEDROCK_MODEL_ID` in `config/aws.env` |
+| `foundation_model_unavailable` in a normal run | Look at `error` in the output. For `ThrottlingException`, wait a minute and run it again. For anything else, repeat step 2. To use another model, change `BEDROCK_MODEL_ID` in `config/aws.env` |

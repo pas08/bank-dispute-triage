@@ -412,6 +412,10 @@ Resources:
                 Resource:
                   - !Sub 'arn:${AWS::Partition}:bedrock:*::foundation-model/amazon.nova-*'
                   - !Sub 'arn:${AWS::Partition}:bedrock:*::foundation-model/qwen.*'
+                  - !Sub 'arn:${AWS::Partition}:bedrock:*::foundation-model/openai.gpt-oss-*'
+                  - !Sub 'arn:${AWS::Partition}:bedrock:*::foundation-model/mistral.*'
+                  - !Sub 'arn:${AWS::Partition}:bedrock:*::foundation-model/google.gemma-*'
+                  - !Sub 'arn:${AWS::Partition}:bedrock:*::foundation-model/meta.llama3-*'
                   - !Sub 'arn:${AWS::Partition}:bedrock:*::foundation-model/anthropic.claude-haiku-*'
                   - !Sub 'arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/*'
               - Effect: Allow

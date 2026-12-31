@@ -90,6 +90,7 @@ The limits were set before training. The training set was extended once after th
 | `AWS_ACCOUNT_ID` | GitHub repository variable | none, required |
 | `AWS_REGION` | `config/aws.env` | `ap-south-1` (Mumbai) |
 | `BEDROCK_MODEL_ID` | `config/aws.env`, or an environment variable for one run | `qwen.qwen3-next-80b-a3b`, called in Mumbai without a cross-Region profile |
+| `BEDROCK_MAX_TOKENS` | `config/aws.env` | `500` |
 | Pipeline compute | Workflow 2 input | `lambda`, which needs no SageMaker instance quota |
 | Endpoint type | Workflow 3 input | `serverless`, which costs nothing while idle |
 

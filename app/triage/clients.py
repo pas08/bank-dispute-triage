@@ -6,7 +6,7 @@ import boto3
 from botocore.config import Config
 from botocore.exceptions import BotoCoreError, ClientError
 
-from .settings import MODEL_ID, REGION
+from .settings import MAX_TOKENS, MODEL_ID, REGION
 
 TEAMS = {"fraud", "merchant_dispute", "atm_cash", "fees_billing"}
 UNREACHABLE = "http://127.0.0.1:9"  # nothing listens here, used by the outage drills
@@ -107,7 +107,7 @@ class Summariser:
                     {"guardContent": {"text": {"text": masked_text}}},
                     {"text": request},
                 ]}],
-                inferenceConfig={"maxTokens": 700, "temperature": 0.0},
+                inferenceConfig={"maxTokens": MAX_TOKENS, "temperature": 0.0},
                 guardrailConfig=self.guardrail)
         except (ClientError, BotoCoreError) as error:
             raise DependencyError(_code(error)) from error

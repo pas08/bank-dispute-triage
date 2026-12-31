@@ -15,6 +15,7 @@ import deploy_approved
 from gate import PLACEHOLDERS, decide
 import lambda_step
 import launch_pipeline
+import run_scenarios
 import verify_endpoint
 
 ACCOUNT, REGION = "123456789012", common.REGION
@@ -108,3 +109,13 @@ def test_negative_check_sends_no_signature_or_a_false_one():
         server.shutdown()
         server.server_close()
     assert seen[0] is None and "Credential=AKIAFAKE" in seen[1]
+
+
+def test_scenarios_repeat_only_throttled_runs(monkeypatch):
+    throttled = (0, {"foundationModel": {"error": "ThrottlingException"}})
+    other = (0, {"foundationModel": {"error": "AccessDeniedException"}})
+    monkeypatch.setattr(run_scenarios.time, "sleep", lambda seconds: None)
+    for runs, expected in (([throttled, (0, {})], 1), ([other], 0), ([throttled] * 3, 2)):
+        answers = iter(runs)
+        monkeypatch.setattr(run_scenarios, "run_once", lambda arguments: next(answers))
+        assert run_scenarios.run_scenario([])[2] == expected
