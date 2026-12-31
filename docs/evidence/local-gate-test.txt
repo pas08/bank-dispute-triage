@@ -1,0 +1,22 @@
+$ bash scripts/gate_drill.sh
+=== 1. Model trained on correct labels ===
+Trained local-standard (standard) on 336 disputes
+Candidate: local-standard
+  PASS  fraud_recall: 0.9 (minimum 0.85)
+  PASS  macro_f1: 0.8594 (minimum 0.75)
+  PASS  worst_class_recall: 0.7 (minimum 0.6)
+  PASS  smallestTeamTestDisputes: 20 (minimum 15.0)
+Next pipeline step: RegisterCandidate
+Result: REGISTER, pending manual approval
+
+=== 2. Model trained on corrupted labels ===
+Trained local-degraded (degraded) on 336 disputes
+Candidate: local-degraded
+  FAIL  fraud_recall: 0.3 (minimum 0.85)
+  FAIL  macro_f1: 0.3798 (minimum 0.75)
+  FAIL  worst_class_recall: 0.25 (minimum 0.6)
+  PASS  smallestTeamTestDisputes: 20 (minimum 15.0)
+Next pipeline step: RejectCandidate
+Result: REJECTED, not registered
+
+Drill passed: the good model may be registered and the bad model was rejected.

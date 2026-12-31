@@ -1,0 +1,59 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: SageMaker endpoint that serves one approved model package
+Parameters:
+  Project: {Type: String}
+  ImageUri:
+    Type: String
+    AllowedPattern: '.+@sha256:[a-f0-9]{64}'
+  ModelDataUrl: {Type: String}
+  ReleaseVersion: {Type: String}
+  ModelPackageArn:
+    Type: String
+    Description: Recorded so that the live endpoint can be traced to its registry version
+  ServingMode:
+    Type: String
+    AllowedValues: [serverless, realtime]
+    Default: serverless
+  InstanceType:
+    Type: String
+    Default: ml.t2.medium
+Conditions:
+  Realtime: !Equals [!Ref ServingMode, realtime]
+Resources:
+  Model:
+    Type: AWS::SageMaker::Model
+    Properties:
+      ExecutionRoleArn: !Sub 'arn:${AWS::Partition}:iam::${AWS::AccountId}:role/${Project}-serving'
+      # Serverless Inference does not support network isolation.
+      EnableNetworkIsolation: !If [Realtime, true, false]
+      PrimaryContainer:
+        Image: !Ref ImageUri
+        ModelDataUrl: !Ref ModelDataUrl
+      Tags:
+        - {Key: Project, Value: !Ref Project}
+        - {Key: ReleaseVersion, Value: !Ref ReleaseVersion}
+  EndpointConfig:
+    Type: AWS::SageMaker::EndpointConfig
+    Properties:
+      ProductionVariants:
+        - VariantName: AllTraffic
+          ModelName: !GetAtt Model.ModelName
+          InitialVariantWeight: 1
+          InitialInstanceCount: !If [Realtime, 1, !Ref AWS::NoValue]
+          InstanceType: !If [Realtime, !Ref InstanceType, !Ref AWS::NoValue]
+          ServerlessConfig: !If
+            - Realtime
+            - !Ref AWS::NoValue
+            - {MaxConcurrency: 2, MemorySizeInMB: 2048}
+      Tags:
+        - {Key: Project, Value: !Ref Project}
+  Endpoint:
+    Type: AWS::SageMaker::Endpoint
+    Properties:
+      EndpointName: !Ref Project
+      EndpointConfigName: !GetAtt EndpointConfig.EndpointConfigName
+Outputs:
+  ModelPackageArn:
+    Value: !Ref ModelPackageArn
+  ReleaseVersion:
+    Value: !Ref ReleaseVersion

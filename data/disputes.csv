@@ -1,0 +1,417 @@
+dispute_id,scenario,split,text,label
+SYN-0001,fraud-01,train,I see an online purchase that I never made. It happened this week.,fraud
+SYN-0002,fraud-01,train,Urgent. I see an online purchase that I never made. I have already called the bank.,fraud
+SYN-0003,fraud-01,train,There is a card payment on my statement that I did not make. Please check.,fraud
+SYN-0004,fraud-01,train,Urgent. There is a card payment on my statement that I did not make. I have already called the bank.,fraud
+SYN-0005,fraud-02,train,Urgent. My card was stolen and someone used it at a shop. I am waiting for an answer.,fraud
+SYN-0006,fraud-02,train,Urgent. My card was stolen and someone used it at a shop. I have already called the bank.,fraud
+SYN-0007,fraud-02,train,Second time I write about this. Wallet stolen yesterday and the thief is spending on my card. I have already called the bank.,fraud
+SYN-0008,fraud-02,train,Second time I write about this. Wallet stolen yesterday and the thief is spending on my card. Please check.,fraud
+SYN-0009,fraud-03,test,Several small payments that I do not recognise appeared overnight. I have already called the bank.,fraud
+SYN-0010,fraud-03,test,Several small payments that I do not recognise appeared overnight.,fraud
+SYN-0011,fraud-03,test,I need help. Many unknown transactions were charged while I was asleep.,fraud
+SYN-0012,fraud-03,test,Second time I write about this. Many unknown transactions were charged while I was asleep.,fraud
+SYN-0013,fraud-04,train,Second time I write about this. Someone took cash from my account but the card was with me all day. It happened this week.,fraud
+SYN-0014,fraud-04,train,Hello. Someone took cash from my account but the card was with me all day. I am waiting for an answer.,fraud
+SYN-0015,fraud-04,train,I need help. Cash was withdrawn in another city and it was not me. It happened this week.,fraud
+SYN-0016,fraud-04,train,I need help. Cash was withdrawn in another city and it was not me. I am waiting for an answer.,fraud
+SYN-0017,fraud-05,train,Urgent. I gave my card details to a fake bank caller and money is gone.,fraud
+SYN-0018,fraud-05,train,I need help. I gave my card details to a fake bank caller and money is gone.,fraud
+SYN-0019,fraud-05,train,Urgent. A caller pretended to be the bank and then used my card. I have already called the bank.,fraud
+SYN-0020,fraud-05,train,I need help. A caller pretended to be the bank and then used my card. It happened this week.,fraud
+SYN-0021,fraud-06,test,Second time I write about this. A foreign website charged my card and I have never heard of it. Please check.,fraud
+SYN-0022,fraud-06,test,Urgent. A foreign website charged my card and I have never heard of it. It happened this week.,fraud
+SYN-0023,fraud-06,test,Unknown overseas merchant took money and I did not authorise it. It happened this week.,fraud
+SYN-0024,fraud-06,test,I need help. Unknown overseas merchant took money and I did not authorise it. I am waiting for an answer.,fraud
+SYN-0025,fraud-07,train,Second time I write about this. I think my card was cloned at a petrol station.,fraud
+SYN-0026,fraud-07,train,Second time I write about this. I think my card was cloned at a petrol station. I have already called the bank.,fraud
+SYN-0027,fraud-07,train,"Urgent. A copy of my card seems to be in use, I still have the original. I am waiting for an answer.",fraud
+SYN-0028,fraud-07,train,"A copy of my card seems to be in use, I still have the original. I am waiting for an answer.",fraud
+SYN-0029,fraud-08,train,Urgent. I got a one time code that I did not ask for and then a payment went through. I have already called the bank.,fraud
+SYN-0030,fraud-08,train,Second time I write about this. I got a one time code that I did not ask for and then a payment went through. I am waiting for an answer.,fraud
+SYN-0031,fraud-08,train,Urgent. A payment was approved with a code that I never entered. It happened this week.,fraud
+SYN-0032,fraud-08,train,Second time I write about this. A payment was approved with a code that I never entered. I have already called the bank.,fraud
+SYN-0033,fraud-09,test,Second time I write about this. Somebody added my card to their phone wallet. I have already called the bank.,fraud
+SYN-0034,fraud-09,test,Urgent. Somebody added my card to their phone wallet.,fraud
+SYN-0035,fraud-09,test,Urgent. My card is registered on a mobile wallet that is not mine. Please check.,fraud
+SYN-0036,fraud-09,test,Hello. My card is registered on a mobile wallet that is not mine.,fraud
+SYN-0037,fraud-10,train,Urgent. I clicked a parcel delivery link and now there are strange payments.,fraud
+SYN-0038,fraud-10,train,Urgent. I clicked a parcel delivery link and now there are strange payments. I am waiting for an answer.,fraud
+SYN-0039,fraud-10,train,Second time I write about this. After I filled in a phishing page my card was charged by strangers. Please check.,fraud
+SYN-0040,fraud-10,train,Second time I write about this. After I filled in a phishing page my card was charged by strangers. Please check.,fraud
+SYN-0041,fraud-11,train,My lost card was used after I reported it. I am waiting for an answer.,fraud
+SYN-0042,fraud-11,train,Second time I write about this. My lost card was used after I reported it. I have already called the bank.,fraud
+SYN-0043,fraud-11,train,I need help. The card I lost last week shows new purchases that are not mine. I have already called the bank.,fraud
+SYN-0044,fraud-11,train,Second time I write about this. The card I lost last week shows new purchases that are not mine. It happened this week.,fraud
+SYN-0045,fraud-12,test,Urgent. Gift cards were bought with my card without my permission. I have already called the bank.,fraud
+SYN-0046,fraud-12,test,Second time I write about this. Gift cards were bought with my card without my permission. I am waiting for an answer.,fraud
+SYN-0047,fraud-12,test,Second time I write about this. Someone bought game credits on my card and I did not approve it. Please check.,fraud
+SYN-0048,fraud-12,test,I need help. Someone bought game credits on my card and I did not approve it. It happened this week.,fraud
+SYN-0049,fraud-13,train,My details were changed and a new card was sent to another address.,fraud
+SYN-0050,fraud-13,train,Hello. My details were changed and a new card was sent to another address. I have already called the bank.,fraud
+SYN-0051,fraud-13,train,Second time I write about this. Somebody took over my card account and ordered a replacement card. I have already called the bank.,fraud
+SYN-0052,fraud-13,train,Second time I write about this. Somebody took over my card account and ordered a replacement card. It happened this week.,fraud
+SYN-0053,fraud-14,train,Hello. Unauthorised contactless payments after I lost my purse. It happened this week.,fraud
+SYN-0054,fraud-14,train,Second time I write about this. Unauthorised contactless payments after I lost my purse. I am waiting for an answer.,fraud
+SYN-0055,fraud-14,train,Urgent. Tap payments that are not mine since my bag was snatched. I am waiting for an answer.,fraud
+SYN-0056,fraud-14,train,Second time I write about this. Tap payments that are not mine since my bag was snatched. I have already called the bank.,fraud
+SYN-0057,fraud-15,test,The payment is from a country I have never visited. It happened this week.,fraud
+SYN-0058,fraud-15,test,I need help. The payment is from a country I have never visited. I am waiting for an answer.,fraud
+SYN-0059,fraud-15,test,"Hotel booking abroad on my card, I never travelled there and did not book. I am waiting for an answer.",fraud
+SYN-0060,fraud-15,test,"Urgent. Hotel booking abroad on my card, I never travelled there and did not book. It happened this week.",fraud
+SYN-0061,fraud-16,train,Second time I write about this. Strangers are spending on my card. Please check.,fraud
+SYN-0062,fraud-16,train,Second time I write about this. Strangers are spending on my card. I am waiting for an answer.,fraud
+SYN-0063,fraud-16,train,I did not make these purchases and I did not share my card. It happened this week.,fraud
+SYN-0064,fraud-16,train,Second time I write about this. I did not make these purchases and I did not share my card. It happened this week.,fraud
+SYN-0065,fraud-17,train,My handbag was stolen with the card inside. Please check.,fraud
+SYN-0066,fraud-17,train,Second time I write about this. My handbag was stolen with the card inside. Please check.,fraud
+SYN-0067,fraud-17,train,Second time I write about this. The card was taken from my car and is being used.,fraud
+SYN-0068,fraud-17,train,The card was taken from my car and is being used.,fraud
+SYN-0069,fraud-18,train,Second time I write about this. A fraudster has my card number and security code. I have already called the bank.,fraud
+SYN-0070,fraud-18,train,Urgent. A fraudster has my card number and security code.,fraud
+SYN-0071,fraud-18,train,Urgent. My card information was stolen from a website. Please check.,fraud
+SYN-0072,fraud-18,train,Hello. My card information was stolen from a website.,fraud
+SYN-0073,fraud-19,train,Urgent. I received an alert for a payment that I did not make.,fraud
+SYN-0074,fraud-19,train,Urgent. I received an alert for a payment that I did not make. It happened this week.,fraud
+SYN-0075,fraud-19,train,I need help. The bank sent me a message about a purchase that was not mine. Please check.,fraud
+SYN-0076,fraud-19,train,The bank sent me a message about a purchase that was not mine. It happened this week.,fraud
+SYN-0077,fraud-20,train,Urgent. My relative's phone was hacked and my saved card was used. I have already called the bank.,fraud
+SYN-0078,fraud-20,train,Second time I write about this. My relative's phone was hacked and my saved card was used. Please check.,fraud
+SYN-0079,fraud-20,train,Urgent. My shopping account was hacked and the card inside it was used. Please check.,fraud
+SYN-0080,fraud-20,train,Second time I write about this. My shopping account was hacked and the card inside it was used. I have already called the bank.,fraud
+SYN-0081,fraud-21,train,Hello. I never gave permission for this transaction. I have already called the bank.,fraud
+SYN-0082,fraud-21,train,Urgent. I never gave permission for this transaction. It happened this week.,fraud
+SYN-0083,fraud-21,train,The transaction was not authorised by me. I am waiting for an answer.,fraud
+SYN-0084,fraud-21,train,Hello. The transaction was not authorised by me. Please check.,fraud
+SYN-0085,fraud-22,train,Urgent. I do not recognise this transaction. It happened this week.,fraud
+SYN-0086,fraud-22,train,Urgent. I do not recognise this transaction. I am waiting for an answer.,fraud
+SYN-0087,fraud-22,train,Second time I write about this. This payment is not mine and I did not authorise it. Please check.,fraud
+SYN-0088,fraud-22,train,Urgent. This payment is not mine and I did not authorise it. Please check.,fraud
+SYN-0089,fraud-23,train,"Second time I write about this. Someone is using my card right now, please block it.",fraud
+SYN-0090,fraud-23,train,"Someone is using my card right now, please block it. I am waiting for an answer.",fraud
+SYN-0091,fraud-23,train,"Please block my card, a stranger is making purchases.",fraud
+SYN-0092,fraud-23,train,"I need help. Please block my card, a stranger is making purchases. It happened this week.",fraud
+SYN-0093,fraud-24,train,A scammer convinced me to share my card number.,fraud
+SYN-0094,fraud-24,train,Urgent. A scammer convinced me to share my card number. I am waiting for an answer.,fraud
+SYN-0095,fraud-24,train,I need help. I was tricked by a fake message and my card was used. It happened this week.,fraud
+SYN-0096,fraud-24,train,Second time I write about this. I was tricked by a fake message and my card was used. It happened this week.,fraud
+SYN-0097,fraud-25,train,Unknown subscriptions were started with my card details. I am waiting for an answer.,fraud
+SYN-0098,fraud-25,train,Second time I write about this. Unknown subscriptions were started with my card details. I have already called the bank.,fraud
+SYN-0099,fraud-25,train,Urgent. My card number was leaked and used on several websites. Please check.,fraud
+SYN-0100,fraud-25,train,Hello. My card number was leaked and used on several websites. I have already called the bank.,fraud
+SYN-0101,fraud-26,train,Urgent. My card is with me but it was used in another country. Please check.,fraud
+SYN-0102,fraud-26,train,Second time I write about this. My card is with me but it was used in another country. I have already called the bank.,fraud
+SYN-0103,fraud-26,train,"I need help. Card used abroad while I was at home, this is not me. I am waiting for an answer.",fraud
+SYN-0104,fraud-26,train,"Urgent. Card used abroad while I was at home, this is not me. Please check.",fraud
+SYN-0105,merchant_dispute-01,train,I ordered shoes online and they never arrived. I have already called the bank.,merchant_dispute
+SYN-0106,merchant_dispute-01,train,Second time I write about this. I ordered shoes online and they never arrived.,merchant_dispute
+SYN-0107,merchant_dispute-01,train,Hello. The seller took payment but the goods were not delivered. Please check.,merchant_dispute
+SYN-0108,merchant_dispute-01,train,The seller took payment but the goods were not delivered. I have already called the bank.,merchant_dispute
+SYN-0109,merchant_dispute-02,train,The phone I bought is faulty and the shop refuses a refund. I am waiting for an answer.,merchant_dispute
+SYN-0110,merchant_dispute-02,train,Hello. The phone I bought is faulty and the shop refuses a refund. I am waiting for an answer.,merchant_dispute
+SYN-0111,merchant_dispute-02,train,Item stopped working and the store will not take it back. Please check.,merchant_dispute
+SYN-0112,merchant_dispute-02,train,Urgent. Item stopped working and the store will not take it back. Please check.,merchant_dispute
+SYN-0113,merchant_dispute-03,test,Urgent. I returned the dress but the shop has not refunded me. Please check.,merchant_dispute
+SYN-0114,merchant_dispute-03,test,Hello. I returned the dress but the shop has not refunded me. Please check.,merchant_dispute
+SYN-0115,merchant_dispute-03,test,Second time I write about this. The merchant agreed to a refund weeks ago and nothing has come. It happened this week.,merchant_dispute
+SYN-0116,merchant_dispute-03,test,Second time I write about this. The merchant agreed to a refund weeks ago and nothing has come. I have already called the bank.,merchant_dispute
+SYN-0117,merchant_dispute-04,train,Second time I write about this. The hotel charged me although I cancelled in time.,merchant_dispute
+SYN-0118,merchant_dispute-04,train,Second time I write about this. The hotel charged me although I cancelled in time. It happened this week.,merchant_dispute
+SYN-0119,merchant_dispute-04,train,Hello. Booking was cancelled under the policy but the hotel kept the money. It happened this week.,merchant_dispute
+SYN-0120,merchant_dispute-04,train,Hello. Booking was cancelled under the policy but the hotel kept the money. It happened this week.,merchant_dispute
+SYN-0121,merchant_dispute-05,train,Second time I write about this. The gym keeps charging my subscription after I cancelled. I am waiting for an answer.,merchant_dispute
+SYN-0122,merchant_dispute-05,train,Second time I write about this. The gym keeps charging my subscription after I cancelled. It happened this week.,merchant_dispute
+SYN-0123,merchant_dispute-05,train,Second time I write about this. Streaming service still bills me each month after cancellation. Please check.,merchant_dispute
+SYN-0124,merchant_dispute-05,train,I need help. Streaming service still bills me each month after cancellation. I have already called the bank.,merchant_dispute
+SYN-0125,merchant_dispute-06,test,Second time I write about this. The restaurant charged a higher amount than the bill. I am waiting for an answer.,merchant_dispute
+SYN-0126,merchant_dispute-06,test,The restaurant charged a higher amount than the bill. I have already called the bank.,merchant_dispute
+SYN-0127,merchant_dispute-06,test,"Urgent. The shop entered the wrong amount, my receipt shows less. It happened this week.",merchant_dispute
+SYN-0128,merchant_dispute-06,test,"The shop entered the wrong amount, my receipt shows less. Please check.",merchant_dispute
+SYN-0129,merchant_dispute-07,train,Hello. The shop charged me twice for the same purchase.,merchant_dispute
+SYN-0130,merchant_dispute-07,train,The shop charged me twice for the same purchase. I am waiting for an answer.,merchant_dispute
+SYN-0131,merchant_dispute-07,train,I need help. Duplicate payment at the supermarket for one basket. I am waiting for an answer.,merchant_dispute
+SYN-0132,merchant_dispute-07,train,Urgent. Duplicate payment at the supermarket for one basket. Please check.,merchant_dispute
+SYN-0133,merchant_dispute-08,train,The item is not as described on the website. It happened this week.,merchant_dispute
+SYN-0134,merchant_dispute-08,train,Hello. The item is not as described on the website. It happened this week.,merchant_dispute
+SYN-0135,merchant_dispute-08,train,Urgent. I received a fake product instead of the brand that I ordered. I have already called the bank.,merchant_dispute
+SYN-0136,merchant_dispute-08,train,Urgent. I received a fake product instead of the brand that I ordered. Please check.,merchant_dispute
+SYN-0137,merchant_dispute-09,test,The event was cancelled and the organiser does not refund tickets. I have already called the bank.,merchant_dispute
+SYN-0138,merchant_dispute-09,test,I need help. The event was cancelled and the organiser does not refund tickets. I have already called the bank.,merchant_dispute
+SYN-0139,merchant_dispute-09,test,Urgent. Concert did not happen and the ticket seller ignores me. Please check.,merchant_dispute
+SYN-0140,merchant_dispute-09,test,Urgent. Concert did not happen and the ticket seller ignores me. It happened this week.,merchant_dispute
+SYN-0141,merchant_dispute-10,train,Urgent. The airline cancelled the flight and will not return the fare. It happened this week.,merchant_dispute
+SYN-0142,merchant_dispute-10,train,Urgent. The airline cancelled the flight and will not return the fare. Please check.,merchant_dispute
+SYN-0143,merchant_dispute-10,train,Travel agency has not refunded the cancelled trip. It happened this week.,merchant_dispute
+SYN-0144,merchant_dispute-10,train,Travel agency has not refunded the cancelled trip. I am waiting for an answer.,merchant_dispute
+SYN-0145,merchant_dispute-11,train,Hello. A free trial turned into a paid plan without notice.,merchant_dispute
+SYN-0146,merchant_dispute-11,train,A free trial turned into a paid plan without notice. It happened this week.,merchant_dispute
+SYN-0147,merchant_dispute-11,train,Hello. The website enrolled me in a yearly plan after a trial order.,merchant_dispute
+SYN-0148,merchant_dispute-11,train,Urgent. The website enrolled me in a yearly plan after a trial order. It happened this week.,merchant_dispute
+SYN-0149,merchant_dispute-12,test,I need help. The contractor took a deposit and did not do the work. I have already called the bank.,merchant_dispute
+SYN-0150,merchant_dispute-12,test,The contractor took a deposit and did not do the work. It happened this week.,merchant_dispute
+SYN-0151,merchant_dispute-12,test,I need help. I paid for a repair service that was never provided. Please check.,merchant_dispute
+SYN-0152,merchant_dispute-12,test,I need help. I paid for a repair service that was never provided. It happened this week.,merchant_dispute
+SYN-0153,merchant_dispute-13,train,The seller sent the wrong size and does not answer.,merchant_dispute
+SYN-0154,merchant_dispute-13,train,Second time I write about this. The seller sent the wrong size and does not answer. It happened this week.,merchant_dispute
+SYN-0155,merchant_dispute-13,train,Second time I write about this. Wrong item was delivered and the online store ignores my messages.,merchant_dispute
+SYN-0156,merchant_dispute-13,train,Wrong item was delivered and the online store ignores my messages.,merchant_dispute
+SYN-0157,merchant_dispute-14,train,Hello. The car rental company added a damage charge that I do not accept.,merchant_dispute
+SYN-0158,merchant_dispute-14,train,I need help. The car rental company added a damage charge that I do not accept.,merchant_dispute
+SYN-0159,merchant_dispute-14,train,Rental company billed extra cleaning costs that were not agreed. I have already called the bank.,merchant_dispute
+SYN-0160,merchant_dispute-14,train,Urgent. Rental company billed extra cleaning costs that were not agreed. It happened this week.,merchant_dispute
+SYN-0161,merchant_dispute-15,test,I need help. I paid in cash but the merchant also charged my card. I am waiting for an answer.,merchant_dispute
+SYN-0162,merchant_dispute-15,test,Urgent. I paid in cash but the merchant also charged my card. I have already called the bank.,merchant_dispute
+SYN-0163,merchant_dispute-15,test,The store took the card payment although I paid another way. I am waiting for an answer.,merchant_dispute
+SYN-0164,merchant_dispute-15,test,I need help. The store took the card payment although I paid another way. I have already called the bank.,merchant_dispute
+SYN-0165,merchant_dispute-16,train,Hello. The seller promised a refund and did not send it. I have already called the bank.,merchant_dispute
+SYN-0166,merchant_dispute-16,train,Second time I write about this. The seller promised a refund and did not send it. I am waiting for an answer.,merchant_dispute
+SYN-0167,merchant_dispute-16,train,I am still waiting for a refund from the store. It happened this week.,merchant_dispute
+SYN-0168,merchant_dispute-16,train,Urgent. I am still waiting for a refund from the store. It happened this week.,merchant_dispute
+SYN-0169,merchant_dispute-17,train,Second time I write about this. The product is defective and the seller refuses to help. It happened this week.,merchant_dispute
+SYN-0170,merchant_dispute-17,train,I need help. The product is defective and the seller refuses to help.,merchant_dispute
+SYN-0171,merchant_dispute-17,train,Second time I write about this. The goods are of poor quality and different from the advert.,merchant_dispute
+SYN-0172,merchant_dispute-17,train,I need help. The goods are of poor quality and different from the advert. It happened this week.,merchant_dispute
+SYN-0173,merchant_dispute-18,train,I need help. The company still renews my membership although I cancelled it.,merchant_dispute
+SYN-0174,merchant_dispute-18,train,I need help. The company still renews my membership although I cancelled it. I am waiting for an answer.,merchant_dispute
+SYN-0175,merchant_dispute-18,train,I need help. I cancelled the service but the merchant keeps taking payments. I have already called the bank.,merchant_dispute
+SYN-0176,merchant_dispute-18,train,I cancelled the service but the merchant keeps taking payments. I have already called the bank.,merchant_dispute
+SYN-0177,merchant_dispute-19,train,I need help. The shop billed the wrong price for my order. Please check.,merchant_dispute
+SYN-0178,merchant_dispute-19,train,Urgent. The shop billed the wrong price for my order.,merchant_dispute
+SYN-0179,merchant_dispute-19,train,The merchant overcharged me compared with the receipt. Please check.,merchant_dispute
+SYN-0180,merchant_dispute-19,train,Urgent. The merchant overcharged me compared with the receipt.,merchant_dispute
+SYN-0181,merchant_dispute-20,train,My parcel is lost and the online shop does not respond.,merchant_dispute
+SYN-0182,merchant_dispute-20,train,Hello. My parcel is lost and the online shop does not respond. I have already called the bank.,merchant_dispute
+SYN-0183,merchant_dispute-20,train,I need help. The order was paid but never delivered by the store. I have already called the bank.,merchant_dispute
+SYN-0184,merchant_dispute-20,train,I need help. The order was paid but never delivered by the store.,merchant_dispute
+SYN-0185,merchant_dispute-21,train,Second time I write about this. The travel company cancelled my booking and kept my payment. I have already called the bank.,merchant_dispute
+SYN-0186,merchant_dispute-21,train,Hello. The travel company cancelled my booking and kept my payment. It happened this week.,merchant_dispute
+SYN-0187,merchant_dispute-21,train,Second time I write about this. The hotel did not provide the room that I booked. I am waiting for an answer.,merchant_dispute
+SYN-0188,merchant_dispute-21,train,Second time I write about this. The hotel did not provide the room that I booked. Please check.,merchant_dispute
+SYN-0189,merchant_dispute-22,train,Second time I write about this. The online store does not answer about my refund. Please check.,merchant_dispute
+SYN-0190,merchant_dispute-22,train,Hello. The online store does not answer about my refund. Please check.,merchant_dispute
+SYN-0191,merchant_dispute-22,train,Urgent. The merchant refuses to refund a cancelled order.,merchant_dispute
+SYN-0192,merchant_dispute-22,train,Urgent. The merchant refuses to refund a cancelled order. I have already called the bank.,merchant_dispute
+SYN-0193,merchant_dispute-23,train,Second time I write about this. The furniture arrived broken and the seller will not replace it. It happened this week.,merchant_dispute
+SYN-0194,merchant_dispute-23,train,Hello. The furniture arrived broken and the seller will not replace it. Please check.,merchant_dispute
+SYN-0195,merchant_dispute-23,train,Goods came damaged and the shop rejects my complaint.,merchant_dispute
+SYN-0196,merchant_dispute-23,train,I need help. Goods came damaged and the shop rejects my complaint. I have already called the bank.,merchant_dispute
+SYN-0197,merchant_dispute-24,train,Second time I write about this. The shop charged me for an order that I cancelled. I am waiting for an answer.,merchant_dispute
+SYN-0198,merchant_dispute-24,train,I need help. The shop charged me for an order that I cancelled. It happened this week.,merchant_dispute
+SYN-0199,merchant_dispute-24,train,Hello. My order was cancelled by the seller but the payment was kept. I have already called the bank.,merchant_dispute
+SYN-0200,merchant_dispute-24,train,My order was cancelled by the seller but the payment was kept. Please check.,merchant_dispute
+SYN-0201,merchant_dispute-25,train,Urgent. The course that I paid for was never delivered.,merchant_dispute
+SYN-0202,merchant_dispute-25,train,Urgent. The course that I paid for was never delivered. It happened this week.,merchant_dispute
+SYN-0203,merchant_dispute-25,train,I need help. The service provider closed and did not provide what I bought. I have already called the bank.,merchant_dispute
+SYN-0204,merchant_dispute-25,train,I need help. The service provider closed and did not provide what I bought.,merchant_dispute
+SYN-0205,merchant_dispute-26,train,The taxi app charged more than the agreed price. Please check.,merchant_dispute
+SYN-0206,merchant_dispute-26,train,Second time I write about this. The taxi app charged more than the agreed price.,merchant_dispute
+SYN-0207,merchant_dispute-26,train,Hello. The merchant billed a different amount from the one that I accepted. I have already called the bank.,merchant_dispute
+SYN-0208,merchant_dispute-26,train,Hello. The merchant billed a different amount from the one that I accepted. I am waiting for an answer.,merchant_dispute
+SYN-0209,atm_cash-01,train,I need help. The ATM did not give the cash but my account was debited. Please check.,atm_cash
+SYN-0210,atm_cash-01,train,Urgent. The ATM did not give the cash but my account was debited. It happened this week.,atm_cash
+SYN-0211,atm_cash-01,train,"I need help. Machine showed an error, no money came out, balance went down. Please check.",atm_cash
+SYN-0212,atm_cash-01,train,"I need help. Machine showed an error, no money came out, balance went down. It happened this week.",atm_cash
+SYN-0213,atm_cash-02,train,Second time I write about this. The ATM gave less cash than I asked for. I am waiting for an answer.,atm_cash
+SYN-0214,atm_cash-02,train,Urgent. The ATM gave less cash than I asked for. I am waiting for an answer.,atm_cash
+SYN-0215,atm_cash-02,train,Urgent. Only part of the notes were dispensed by the cash machine. It happened this week.,atm_cash
+SYN-0216,atm_cash-02,train,Hello. Only part of the notes were dispensed by the cash machine. Please check.,atm_cash
+SYN-0217,atm_cash-03,test,Second time I write about this. The cash machine swallowed my card. Please check.,atm_cash
+SYN-0218,atm_cash-03,test,Second time I write about this. The cash machine swallowed my card.,atm_cash
+SYN-0219,atm_cash-03,test,I need help. My card is stuck in the ATM at the branch. I have already called the bank.,atm_cash
+SYN-0220,atm_cash-03,test,Second time I write about this. My card is stuck in the ATM at the branch.,atm_cash
+SYN-0221,atm_cash-04,train,Hello. I deposited cash at the machine and it is not in my account.,atm_cash
+SYN-0222,atm_cash-04,train,I need help. I deposited cash at the machine and it is not in my account. It happened this week.,atm_cash
+SYN-0223,atm_cash-04,train,Urgent. Cash deposit machine took my notes but no credit was posted. It happened this week.,atm_cash
+SYN-0224,atm_cash-04,train,Hello. Cash deposit machine took my notes but no credit was posted.,atm_cash
+SYN-0225,atm_cash-05,train,The ATM debited me twice for one withdrawal. I have already called the bank.,atm_cash
+SYN-0226,atm_cash-05,train,Hello. The ATM debited me twice for one withdrawal. I have already called the bank.,atm_cash
+SYN-0227,atm_cash-05,train,I need help. One cash withdrawal appears two times from the same machine. I have already called the bank.,atm_cash
+SYN-0228,atm_cash-05,train,One cash withdrawal appears two times from the same machine. I am waiting for an answer.,atm_cash
+SYN-0229,atm_cash-06,test,Second time I write about this. The machine pulled the notes back before I could take them. I have already called the bank.,atm_cash
+SYN-0230,atm_cash-06,test,Urgent. The machine pulled the notes back before I could take them. Please check.,atm_cash
+SYN-0231,atm_cash-06,test,Urgent. ATM retracted the cash and the money was still deducted.,atm_cash
+SYN-0232,atm_cash-06,test,ATM retracted the cash and the money was still deducted. Please check.,atm_cash
+SYN-0233,atm_cash-07,train,Second time I write about this. The power went off during my withdrawal at the ATM. It happened this week.,atm_cash
+SYN-0234,atm_cash-07,train,Urgent. The power went off during my withdrawal at the ATM. It happened this week.,atm_cash
+SYN-0235,atm_cash-07,train,I need help. ATM went blank in the middle of a withdrawal and I got nothing.,atm_cash
+SYN-0236,atm_cash-07,train,Urgent. ATM went blank in the middle of a withdrawal and I got nothing. Please check.,atm_cash
+SYN-0237,atm_cash-08,train,Hello. The deposit machine counted my notes wrongly. It happened this week.,atm_cash
+SYN-0238,atm_cash-08,train,I need help. The deposit machine counted my notes wrongly. I have already called the bank.,atm_cash
+SYN-0239,atm_cash-08,train,I need help. I put in more notes than the cash deposit machine recorded. It happened this week.,atm_cash
+SYN-0240,atm_cash-08,train,Hello. I put in more notes than the cash deposit machine recorded. I am waiting for an answer.,atm_cash
+SYN-0241,atm_cash-09,test,Hello. The ATM dispensed torn notes.,atm_cash
+SYN-0242,atm_cash-09,test,Urgent. The ATM dispensed torn notes. I am waiting for an answer.,atm_cash
+SYN-0243,atm_cash-09,test,Second time I write about this. Damaged banknotes came out of the cash machine. It happened this week.,atm_cash
+SYN-0244,atm_cash-09,test,Urgent. Damaged banknotes came out of the cash machine. Please check.,atm_cash
+SYN-0245,atm_cash-10,train,Urgent. Withdrawal timed out and the money has not been returned.,atm_cash
+SYN-0246,atm_cash-10,train,Hello. Withdrawal timed out and the money has not been returned. It happened this week.,atm_cash
+SYN-0247,atm_cash-10,train,Urgent. ATM said transaction failed but the amount was taken from my balance. Please check.,atm_cash
+SYN-0248,atm_cash-10,train,Hello. ATM said transaction failed but the amount was taken from my balance.,atm_cash
+SYN-0249,atm_cash-11,train,Cash got jammed in the ATM slot. I have already called the bank.,atm_cash
+SYN-0250,atm_cash-11,train,Cash got jammed in the ATM slot. It happened this week.,atm_cash
+SYN-0251,atm_cash-11,train,The notes were stuck in the machine and I could not pull them out. It happened this week.,atm_cash
+SYN-0252,atm_cash-11,train,I need help. The notes were stuck in the machine and I could not pull them out. Please check.,atm_cash
+SYN-0253,atm_cash-12,test,Urgent. Another bank's ATM took the amount without giving money. Please check.,atm_cash
+SYN-0254,atm_cash-12,test,Urgent. Another bank's ATM took the amount without giving money. I have already called the bank.,atm_cash
+SYN-0255,atm_cash-12,test,Hello. I used a different bank's cash machine and no notes came out. Please check.,atm_cash
+SYN-0256,atm_cash-12,test,I used a different bank's cash machine and no notes came out. It happened this week.,atm_cash
+SYN-0257,atm_cash-13,train,Second time I write about this. The deposit machine rejected some notes and kept them.,atm_cash
+SYN-0258,atm_cash-13,train,The deposit machine rejected some notes and kept them. I am waiting for an answer.,atm_cash
+SYN-0259,atm_cash-13,train,I need help. Cash deposit was refused but the machine did not return all notes. I have already called the bank.,atm_cash
+SYN-0260,atm_cash-13,train,I need help. Cash deposit was refused but the machine did not return all notes.,atm_cash
+SYN-0261,atm_cash-14,train,I need help. The ATM receipt shows a different amount from the cash I received. I am waiting for an answer.,atm_cash
+SYN-0262,atm_cash-14,train,Second time I write about this. The ATM receipt shows a different amount from the cash I received.,atm_cash
+SYN-0263,atm_cash-14,train,Urgent. Receipt from the cash machine does not match the notes. I have already called the bank.,atm_cash
+SYN-0264,atm_cash-14,train,Hello. Receipt from the cash machine does not match the notes. It happened this week.,atm_cash
+SYN-0265,atm_cash-15,test,Second time I write about this. The cardless cash withdrawal failed but I was debited. I have already called the bank.,atm_cash
+SYN-0266,atm_cash-15,test,I need help. The cardless cash withdrawal failed but I was debited.,atm_cash
+SYN-0267,atm_cash-15,test,"I used a cash code at the ATM, nothing was dispensed and my balance dropped.",atm_cash
+SYN-0268,atm_cash-15,test,"Second time I write about this. I used a cash code at the ATM, nothing was dispensed and my balance dropped. It happened this week.",atm_cash
+SYN-0269,atm_cash-16,train,I need help. The ATM was out of order and still debited me. Please check.,atm_cash
+SYN-0270,atm_cash-16,train,Hello. The ATM was out of order and still debited me. It happened this week.,atm_cash
+SYN-0271,atm_cash-16,train,Second time I write about this. The machine restarted and my withdrawal was lost. I have already called the bank.,atm_cash
+SYN-0272,atm_cash-16,train,Urgent. The machine restarted and my withdrawal was lost. It happened this week.,atm_cash
+SYN-0273,atm_cash-17,train,I need help. The cash machine printed a receipt but gave no cash. I am waiting for an answer.,atm_cash
+SYN-0274,atm_cash-17,train,Second time I write about this. The cash machine printed a receipt but gave no cash. It happened this week.,atm_cash
+SYN-0275,atm_cash-17,train,Hello. ATM slip says successful but I did not receive the notes. Please check.,atm_cash
+SYN-0276,atm_cash-17,train,Second time I write about this. ATM slip says successful but I did not receive the notes. Please check.,atm_cash
+SYN-0277,atm_cash-18,train,I need help. My cash deposit was credited with the wrong amount. It happened this week.,atm_cash
+SYN-0278,atm_cash-18,train,Second time I write about this. My cash deposit was credited with the wrong amount. I have already called the bank.,atm_cash
+SYN-0279,atm_cash-18,train,Second time I write about this. The deposit machine credited less than I put in. Please check.,atm_cash
+SYN-0280,atm_cash-18,train,Hello. The deposit machine credited less than I put in. I am waiting for an answer.,atm_cash
+SYN-0281,atm_cash-19,train,Urgent. The ATM screen froze and my card came back without money. Please check.,atm_cash
+SYN-0282,atm_cash-19,train,Second time I write about this. The ATM screen froze and my card came back without money. It happened this week.,atm_cash
+SYN-0283,atm_cash-19,train,I need help. Withdrawal was interrupted at the cash machine.,atm_cash
+SYN-0284,atm_cash-19,train,I need help. Withdrawal was interrupted at the cash machine. It happened this week.,atm_cash
+SYN-0285,atm_cash-20,train,Second time I write about this. The branch ATM took my card and I need it back. It happened this week.,atm_cash
+SYN-0286,atm_cash-20,train,Hello. The branch ATM took my card and I need it back. I have already called the bank.,atm_cash
+SYN-0287,atm_cash-20,train,I need help. Card was retained by the machine after a wrong PIN. Please check.,atm_cash
+SYN-0288,atm_cash-20,train,I need help. Card was retained by the machine after a wrong PIN. Please check.,atm_cash
+SYN-0289,atm_cash-21,train,Urgent. My withdrawal was reversed only in part.,atm_cash
+SYN-0290,atm_cash-21,train,I need help. My withdrawal was reversed only in part. It happened this week.,atm_cash
+SYN-0291,atm_cash-21,train,Urgent. The failed cash withdrawal has not been reversed. I am waiting for an answer.,atm_cash
+SYN-0292,atm_cash-21,train,Second time I write about this. The failed cash withdrawal has not been reversed. I am waiting for an answer.,atm_cash
+SYN-0293,atm_cash-22,train,No cash came out of the ATM. I have already called the bank.,atm_cash
+SYN-0294,atm_cash-22,train,I need help. No cash came out of the ATM. I am waiting for an answer.,atm_cash
+SYN-0295,atm_cash-22,train,I need help. The cash machine did not dispense any notes.,atm_cash
+SYN-0296,atm_cash-22,train,Second time I write about this. The cash machine did not dispense any notes. I have already called the bank.,atm_cash
+SYN-0297,atm_cash-23,train,Urgent. My withdrawal failed but the balance is lower. Please check.,atm_cash
+SYN-0298,atm_cash-23,train,Second time I write about this. My withdrawal failed but the balance is lower. It happened this week.,atm_cash
+SYN-0299,atm_cash-23,train,I need help. Money was deducted for a failed ATM withdrawal.,atm_cash
+SYN-0300,atm_cash-23,train,Second time I write about this. Money was deducted for a failed ATM withdrawal. Please check.,atm_cash
+SYN-0301,atm_cash-24,train,The cash deposit is missing from my balance. It happened this week.,atm_cash
+SYN-0302,atm_cash-24,train,Urgent. The cash deposit is missing from my balance. It happened this week.,atm_cash
+SYN-0303,atm_cash-24,train,Hello. I fed notes into the deposit machine and got no receipt. It happened this week.,atm_cash
+SYN-0304,atm_cash-24,train,Urgent. I fed notes into the deposit machine and got no receipt. I have already called the bank.,atm_cash
+SYN-0305,atm_cash-25,train,Second time I write about this. The ATM kept my card after the withdrawal. I am waiting for an answer.,atm_cash
+SYN-0306,atm_cash-25,train,Second time I write about this. The ATM kept my card after the withdrawal. It happened this week.,atm_cash
+SYN-0307,atm_cash-25,train,The machine did not return my card.,atm_cash
+SYN-0308,atm_cash-25,train,Hello. The machine did not return my card.,atm_cash
+SYN-0309,atm_cash-26,train,I need help. The ATM gave me one note less. It happened this week.,atm_cash
+SYN-0310,atm_cash-26,train,The ATM gave me one note less. Please check.,atm_cash
+SYN-0311,atm_cash-26,train,Second time I write about this. The cash from the machine was short. I have already called the bank.,atm_cash
+SYN-0312,atm_cash-26,train,I need help. The cash from the machine was short. I have already called the bank.,atm_cash
+SYN-0313,fees_billing-01,train,I need help. I was charged a late payment fee although I paid on time.,fees_billing
+SYN-0314,fees_billing-01,train,Urgent. I was charged a late payment fee although I paid on time. Please check.,fees_billing
+SYN-0315,fees_billing-01,train,Urgent. Late fee on my card bill but my payment was before the due date.,fees_billing
+SYN-0316,fees_billing-01,train,Late fee on my card bill but my payment was before the due date. Please check.,fees_billing
+SYN-0317,fees_billing-02,train,I need help. The annual fee was added although it was promised free. Please check.,fees_billing
+SYN-0318,fees_billing-02,train,Second time I write about this. The annual fee was added although it was promised free. Please check.,fees_billing
+SYN-0319,fees_billing-02,train,Urgent. Annual card fee appears on the statement and should be waived. Please check.,fees_billing
+SYN-0320,fees_billing-02,train,I need help. Annual card fee appears on the statement and should be waived.,fees_billing
+SYN-0321,fees_billing-03,test,Urgent. The interest on my statement looks too high. I am waiting for an answer.,fees_billing
+SYN-0322,fees_billing-03,test,Urgent. The interest on my statement looks too high. I have already called the bank.,fees_billing
+SYN-0323,fees_billing-03,test,Urgent. Finance charge is calculated wrongly on my credit card bill. Please check.,fees_billing
+SYN-0324,fees_billing-03,test,Finance charge is calculated wrongly on my credit card bill.,fees_billing
+SYN-0325,fees_billing-04,train,I need help. A foreign currency fee was added to a local payment. I am waiting for an answer.,fees_billing
+SYN-0326,fees_billing-04,train,A foreign currency fee was added to a local payment. Please check.,fees_billing
+SYN-0327,fees_billing-04,train,Urgent. Why is there a currency conversion fee on my statement. I have already called the bank.,fees_billing
+SYN-0328,fees_billing-04,train,Hello. Why is there a currency conversion fee on my statement. I am waiting for an answer.,fees_billing
+SYN-0329,fees_billing-05,train,I need help. My credit card payment is not shown on the bill. It happened this week.,fees_billing
+SYN-0330,fees_billing-05,train,I need help. My credit card payment is not shown on the bill. It happened this week.,fees_billing
+SYN-0331,fees_billing-05,train,Urgent. I settled the card balance but the statement still shows it as due. I am waiting for an answer.,fees_billing
+SYN-0332,fees_billing-05,train,I need help. I settled the card balance but the statement still shows it as due. I am waiting for an answer.,fees_billing
+SYN-0333,fees_billing-06,test,I need help. The minimum payment on my statement is wrong. It happened this week.,fees_billing
+SYN-0334,fees_billing-06,test,The minimum payment on my statement is wrong. I am waiting for an answer.,fees_billing
+SYN-0335,fees_billing-06,test,Hello. The bill shows an incorrect minimum due and total balance.,fees_billing
+SYN-0336,fees_billing-06,test,Second time I write about this. The bill shows an incorrect minimum due and total balance. It happened this week.,fees_billing
+SYN-0337,fees_billing-07,train,I need help. I was billed an over limit fee but I stayed under my limit. I am waiting for an answer.,fees_billing
+SYN-0338,fees_billing-07,train,Hello. I was billed an over limit fee but I stayed under my limit. It happened this week.,fees_billing
+SYN-0339,fees_billing-07,train,"I need help. Over limit charge is not correct, my balance was below the limit. I have already called the bank.",fees_billing
+SYN-0340,fees_billing-07,train,"Second time I write about this. Over limit charge is not correct, my balance was below the limit. It happened this week.",fees_billing
+SYN-0341,fees_billing-08,train,Hello. Cash advance fee and interest were charged and nobody told me. I have already called the bank.,fees_billing
+SYN-0342,fees_billing-08,train,Cash advance fee and interest were charged and nobody told me. I am waiting for an answer.,fees_billing
+SYN-0343,fees_billing-08,train,The bank added a cash advance charge that I want explained. I have already called the bank.,fees_billing
+SYN-0344,fees_billing-08,train,Urgent. The bank added a cash advance charge that I want explained. It happened this week.,fees_billing
+SYN-0345,fees_billing-09,test,Second time I write about this. My instalment plan was billed as the full amount. I have already called the bank.,fees_billing
+SYN-0346,fees_billing-09,test,My instalment plan was billed as the full amount. I have already called the bank.,fees_billing
+SYN-0347,fees_billing-09,test,Urgent. The easy payment plan is not applied and the full balance is due. I have already called the bank.,fees_billing
+SYN-0348,fees_billing-09,test,I need help. The easy payment plan is not applied and the full balance is due. I am waiting for an answer.,fees_billing
+SYN-0349,fees_billing-10,train,I need help. A card replacement fee was charged twice. It happened this week.,fees_billing
+SYN-0350,fees_billing-10,train,I need help. A card replacement fee was charged twice. Please check.,fees_billing
+SYN-0351,fees_billing-10,train,The bank billed me two times for a new card. I have already called the bank.,fees_billing
+SYN-0352,fees_billing-10,train,Hello. The bank billed me two times for a new card. It happened this week.,fees_billing
+SYN-0353,fees_billing-11,train,Urgent. My reward points and cashback are missing from the statement. I have already called the bank.,fees_billing
+SYN-0354,fees_billing-11,train,Second time I write about this. My reward points and cashback are missing from the statement.,fees_billing
+SYN-0355,fees_billing-11,train,Urgent. Cashback for last month was not credited to my card bill. Please check.,fees_billing
+SYN-0356,fees_billing-11,train,Cashback for last month was not credited to my card bill. I am waiting for an answer.,fees_billing
+SYN-0357,fees_billing-12,test,Hello. SMS alert charges are added every month and I did not subscribe. Please check.,fees_billing
+SYN-0358,fees_billing-12,test,Second time I write about this. SMS alert charges are added every month and I did not subscribe. I have already called the bank.,fees_billing
+SYN-0359,fees_billing-12,test,Urgent. Monthly service charge for alerts should be removed from my bill. Please check.,fees_billing
+SYN-0360,fees_billing-12,test,Urgent. Monthly service charge for alerts should be removed from my bill. Please check.,fees_billing
+SYN-0361,fees_billing-13,train,I need help. The statement arrived after the due date and I got a penalty. I am waiting for an answer.,fees_billing
+SYN-0362,fees_billing-13,train,Hello. The statement arrived after the due date and I got a penalty. I have already called the bank.,fees_billing
+SYN-0363,fees_billing-13,train,I need help. I never received my bill and was charged a late penalty. It happened this week.,fees_billing
+SYN-0364,fees_billing-13,train,Second time I write about this. I never received my bill and was charged a late penalty. I have already called the bank.,fees_billing
+SYN-0365,fees_billing-14,train,Urgent. The exchange rate used on my bill is not correct. I have already called the bank.,fees_billing
+SYN-0366,fees_billing-14,train,Hello. The exchange rate used on my bill is not correct. Please check.,fees_billing
+SYN-0367,fees_billing-14,train,Urgent. The bank converted my dollar purchase at a bad rate on the statement. I have already called the bank.,fees_billing
+SYN-0368,fees_billing-14,train,Hello. The bank converted my dollar purchase at a bad rate on the statement. Please check.,fees_billing
+SYN-0369,fees_billing-15,test,Hello. I closed my card but still get a bill with fees. I have already called the bank.,fees_billing
+SYN-0370,fees_billing-15,test,I closed my card but still get a bill with fees.,fees_billing
+SYN-0371,fees_billing-15,test,I need help. Fees keep being added to a card account that I closed. It happened this week.,fees_billing
+SYN-0372,fees_billing-15,test,Hello. Fees keep being added to a card account that I closed. Please check.,fees_billing
+SYN-0373,fees_billing-16,train,I need help. There is an unexpected bank charge on my statement. I have already called the bank.,fees_billing
+SYN-0374,fees_billing-16,train,I need help. There is an unexpected bank charge on my statement. Please check.,fees_billing
+SYN-0375,fees_billing-16,train,Second time I write about this. The bank added a fee that I do not agree with. Please check.,fees_billing
+SYN-0376,fees_billing-16,train,Hello. The bank added a fee that I do not agree with.,fees_billing
+SYN-0377,fees_billing-17,train,Hello. My credit card bill does not show my last payment. Please check.,fees_billing
+SYN-0378,fees_billing-17,train,Second time I write about this. My credit card bill does not show my last payment. I have already called the bank.,fees_billing
+SYN-0379,fees_billing-17,train,Second time I write about this. The payment that I made to the card is missing. I have already called the bank.,fees_billing
+SYN-0380,fees_billing-17,train,The payment that I made to the card is missing. It happened this week.,fees_billing
+SYN-0381,fees_billing-18,train,Hello. The due date on my bill changed and I was charged a penalty. I have already called the bank.,fees_billing
+SYN-0382,fees_billing-18,train,I need help. The due date on my bill changed and I was charged a penalty. I have already called the bank.,fees_billing
+SYN-0383,fees_billing-18,train,The bank charged a penalty on my credit card. I am waiting for an answer.,fees_billing
+SYN-0384,fees_billing-18,train,Second time I write about this. The bank charged a penalty on my credit card. Please check.,fees_billing
+SYN-0385,fees_billing-19,train,I need help. I want a waiver of the yearly card fee. Please check.,fees_billing
+SYN-0386,fees_billing-19,train,Urgent. I want a waiver of the yearly card fee.,fees_billing
+SYN-0387,fees_billing-19,train,Second time I write about this. The bank promised no yearly fee for this card.,fees_billing
+SYN-0388,fees_billing-19,train,The bank promised no yearly fee for this card.,fees_billing
+SYN-0389,fees_billing-20,train,I need help. My cashback was calculated wrongly. I have already called the bank.,fees_billing
+SYN-0390,fees_billing-20,train,I need help. My cashback was calculated wrongly. It happened this week.,fees_billing
+SYN-0391,fees_billing-20,train,The points on my statement are fewer than expected. Please check.,fees_billing
+SYN-0392,fees_billing-20,train,Urgent. The points on my statement are fewer than expected. Please check.,fees_billing
+SYN-0393,fees_billing-21,train,The conversion charge on my bill is too high. I am waiting for an answer.,fees_billing
+SYN-0394,fees_billing-21,train,Second time I write about this. The conversion charge on my bill is too high. Please check.,fees_billing
+SYN-0395,fees_billing-21,train,Hello. The rate and conversion fee on the statement are not clear. Please check.,fees_billing
+SYN-0396,fees_billing-21,train,Hello. The rate and conversion fee on the statement are not clear. I am waiting for an answer.,fees_billing
+SYN-0397,fees_billing-22,train,Hello. I do not understand the fees on my card bill. It happened this week.,fees_billing
+SYN-0398,fees_billing-22,train,Hello. I do not understand the fees on my card bill. I have already called the bank.,fees_billing
+SYN-0399,fees_billing-22,train,Second time I write about this. Please explain the charges that the bank added to my statement. I am waiting for an answer.,fees_billing
+SYN-0400,fees_billing-22,train,Second time I write about this. Please explain the charges that the bank added to my statement. It happened this week.,fees_billing
+SYN-0401,fees_billing-23,train,Hello. Please reverse the late fee. It happened this week.,fees_billing
+SYN-0402,fees_billing-23,train,Second time I write about this. Please reverse the late fee. I have already called the bank.,fees_billing
+SYN-0403,fees_billing-23,train,Urgent. I want the annual fee removed. I am waiting for an answer.,fees_billing
+SYN-0404,fees_billing-23,train,I want the annual fee removed. Please check.,fees_billing
+SYN-0405,fees_billing-24,train,Hello. Interest was charged although I paid the full balance.,fees_billing
+SYN-0406,fees_billing-24,train,Interest was charged although I paid the full balance. It happened this week.,fees_billing
+SYN-0407,fees_billing-24,train,Urgent. The bill has interest even though I cleared the card. Please check.,fees_billing
+SYN-0408,fees_billing-24,train,The bill has interest even though I cleared the card. Please check.,fees_billing
+SYN-0409,fees_billing-25,train,Hello. My statement total does not add up. I am waiting for an answer.,fees_billing
+SYN-0410,fees_billing-25,train,Hello. My statement total does not add up. I am waiting for an answer.,fees_billing
+SYN-0411,fees_billing-25,train,The balance on my credit card bill is wrong. I have already called the bank.,fees_billing
+SYN-0412,fees_billing-25,train,Hello. The balance on my credit card bill is wrong. It happened this week.,fees_billing
+SYN-0413,fees_billing-26,train,I need help. The bank changed my interest rate without notice. It happened this week.,fees_billing
+SYN-0414,fees_billing-26,train,Second time I write about this. The bank changed my interest rate without notice.,fees_billing
+SYN-0415,fees_billing-26,train,Second time I write about this. The fee is not in the tariff that the bank gave me. I have already called the bank.,fees_billing
+SYN-0416,fees_billing-26,train,Second time I write about this. The fee is not in the tariff that the bank gave me. It happened this week.,fees_billing

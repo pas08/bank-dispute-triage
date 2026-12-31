@@ -1,0 +1,35 @@
+name: 4. Run the application scenarios
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+  BEDROCK_MODEL_ID: ${{ vars.BEDROCK_MODEL_ID }}
+
+jobs:
+  scenarios:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7.1.0
+        with: {python-version: '3.13'}
+      - run: pip install boto3==1.45.11
+      - name: Sign in to AWS with the application role
+        uses: aws-actions/configure-aws-credentials@v6.3.3
+        with:
+          role-to-assume: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/dispute-triage-app
+          aws-region: ${{ env.AWS_REGION }}
+          allowed-account-ids: ${{ vars.AWS_ACCOUNT_ID }}
+      - name: Run every scenario against the live services
+        run: python scripts/run_scenarios.py
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with: {name: scenario-results, path: artifacts/scenarios.json}

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 730" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1b2a38">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#46586a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#b3372b"/></marker>
+  </defs>
+  <style>
+    .b{fill:#fff;stroke:#46586a;stroke-width:1.5}.k{fill:#e8f1fb;stroke:#2f6db3;stroke-width:1.5}
+    .h{fill:#fff4dc;stroke:#c28a14;stroke-width:1.5}.x{fill:#fdeceb;stroke:#b3372b;stroke-width:1.5}
+    .l{stroke:#46586a;stroke-width:1.6;fill:none;marker-end:url(#a)}.f{stroke:#b3372b;stroke-width:1.6;fill:none;stroke-dasharray:6 4;marker-end:url(#r)}
+    .t{font-weight:bold}.s{font-size:12px;fill:#46586a}.m{text-anchor:middle}
+  </style>
+  <rect width="1240" height="730" fill="#fff"/>
+  <rect x="15" y="15" width="1210" height="335" rx="10" fill="#f6f8fa" stroke="#cfd8e0"/>
+  <text x="35" y="45" font-size="18" class="t">Model release</text>
+  <g class="m">
+    <rect class="b" x="35" y="80" width="165" height="80" rx="6"/><text x="117" y="108" class="t">GitHub Actions</text><text x="117" y="127" class="s">workflow 2: train</text><text x="117" y="145" class="s">build role, short-lived</text>
+    <rect x="240" y="62" width="620" height="118" rx="8" fill="#eef4fa" stroke="#2f6db3" stroke-dasharray="5 4"/><text x="550" y="80" class="s">SageMaker Pipeline (steps run on Lambda, or as SageMaker jobs)</text>
+    <rect class="k" x="255" y="92" width="120" height="72" rx="6"/><text x="315" y="123" class="t">Train</text><text x="315" y="143" class="s">synthetic disputes</text>
+    <rect class="k" x="410" y="92" width="120" height="72" rx="6"/><text x="470" y="123" class="t">Evaluate</text><text x="470" y="143" class="s">unseen scenarios</text>
+    <rect class="h" x="565" y="92" width="130" height="72" rx="6"/><text x="630" y="118" class="t">Release gate</text><text x="630" y="136" class="s">recall and F1</text><text x="630" y="152" class="s">limits</text>
+    <rect class="k" x="730" y="92" width="115" height="72" rx="6"/><text x="787" y="132" class="t">Register</text>
+    <rect class="k" x="905" y="80" width="150" height="80" rx="6"/><text x="980" y="108" class="t">Model Registry</text><text x="980" y="127" class="s">numbered versions</text><text x="980" y="145" class="s">pending approval</text>
+    <rect class="h" x="1095" y="80" width="115" height="80" rx="6"/><text x="1152" y="115" class="t">Person</text><text x="1152" y="135" class="s">approves</text>
+    <rect class="x" x="565" y="238" width="130" height="60" rx="6"/><text x="630" y="264" class="t">Rejected</text><text x="630" y="283" class="s">not registered</text>
+    <rect class="b" x="1040" y="233" width="170" height="80" rx="6"/><text x="1125" y="259" class="t">GitHub Actions</text><text x="1125" y="278" class="s">workflow 3: deploy</text><text x="1125" y="296" class="s">approved version only</text>
+    <rect class="k" x="780" y="233" width="185" height="80" rx="6"/><text x="872" y="259" class="t">SageMaker endpoint</text><text x="872" y="278" class="s">signed (SigV4) calls only</text><text x="872" y="296" class="s">returns modelVersion</text>
+  </g>
+  <path class="l" d="M200 120H253"/><path class="l" d="M375 128H408"/><path class="l" d="M530 128H563"/><path class="l" d="M695 128H728"/><path class="l" d="M845 128H903"/><path class="l" d="M1055 120H1093"/><path class="l" d="M1152 160V231"/><path class="l" d="M1040 273H967"/>
+  <path class="f" d="M630 164V236"/><text x="640" y="212" class="s">fails a limit</text>
+  <text x="35" y="262" class="s">Rollback: run workflow 3 again with the older</text><text x="35" y="280" class="s">approved version. It checks the approval, restores</text><text x="35" y="298" class="s">the exact files and verifies modelVersion.</text>
+
+  <rect x="15" y="370" width="1210" height="345" rx="10" fill="#f6f8fa" stroke="#cfd8e0"/>
+  <text x="35" y="400" font-size="18" class="t">Dispute workflow</text>
+  <g class="m">
+    <rect class="b" x="35" y="435" width="110" height="80" rx="6"/><text x="90" y="471" class="t">Card dispute</text><text x="90" y="491" class="s">free text</text>
+    <rect class="h" x="185" y="435" width="140" height="80" rx="6"/><text x="255" y="461" class="t">Mask</text><text x="255" y="480" class="s">personal data,</text><text x="255" y="497" class="s">then re-scan</text>
+    <rect class="k" x="365" y="435" width="160" height="80" rx="6"/><text x="445" y="461" class="t">Classify team</text><text x="445" y="480" class="s">SageMaker endpoint</text><text x="445" y="497" class="s">team and score</text>
+    <rect class="k" x="565" y="435" width="185" height="80" rx="6"/><text x="657" y="461" class="t">Write summary</text><text x="657" y="480" class="s">Bedrock model behind</text><text x="657" y="497" class="s">Bedrock Guardrails</text>
+    <rect class="h" x="790" y="435" width="175" height="80" rx="6"/><text x="877" y="461" class="t">Validate</text><text x="877" y="480" class="s">fields, facts, safety,</text><text x="877" y="497" class="s">personal data</text>
+    <rect class="b" x="1005" y="435" width="205" height="80" rx="6"/><text x="1107" y="461" class="t">Routed to the team</text><text x="1107" y="480" class="s">fraud, merchant, ATM and</text><text x="1107" y="497" class="s">cash, or fees and billing</text>
+    <rect class="x" x="365" y="615" width="600" height="70" rx="6"/><text x="665" y="643" class="t">Manual review by the card team</text><text x="665" y="664" class="s">Unsafe or invalid text is replaced by a template note. The predicted team is kept when there is one.</text>
+  </g>
+  <path class="l" d="M145 475H183"/><path class="l" d="M325 475H363"/><path class="l" d="M525 475H563"/><path class="l" d="M750 475H788"/><path class="l" d="M965 475H1003"/>
+  <path class="f" d="M255 515V650H363"/><path class="f" d="M445 515V613"/><path class="f" d="M657 515V613"/><path class="f" d="M877 515V613"/>
+  <text x="245" y="570" class="s" text-anchor="end">masking failed</text>
+  <text x="455" y="560" class="s">unavailable or</text><text x="455" y="577" class="s">low confidence</text><text x="667" y="560" class="s">unavailable or</text><text x="667" y="577" class="s">blocked by guardrail</text><text x="887" y="560" class="s">unsafe, or invalid</text><text x="887" y="577" class="s">after one retry</text>
+</svg>

@@ -1,0 +1,25 @@
+{
+  "policyVersion": "1.0",
+  "criteria": [
+    {
+      "id": "FraudRecall",
+      "metric": "fraud_recall",
+      "minimum": 0.85,
+      "reason": "A missed fraud case leaves a compromised card open, so losses can continue. It is the most expensive routing error, so it has the strictest limit."
+    },
+    {
+      "id": "MacroF1",
+      "metric": "macro_f1",
+      "minimum": 0.75,
+      "reason": "Every team counts equally, so a model cannot pass by doing well only on the easiest or largest class. Random routing across four teams scores about 0.25."
+    },
+    {
+      "id": "WorstClassRecall",
+      "metric": "worst_class_recall",
+      "minimum": 0.6,
+      "reason": "No team may have most of its disputes sent elsewhere. This stops a good average from hiding one badly served team."
+    }
+  ],
+  "minimumTestDisputesPerTeam": 15,
+  "autoRouteMinimumScore": 0.45
+}

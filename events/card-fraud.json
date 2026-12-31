@@ -1,0 +1,13 @@
+{
+  "dispute_id": "DSP-1001",
+  "description": "My name is Nimal Perera and my card number is 4111 1111 1111 1111, expiry 09/29. On 28 December there was an online payment of LKR 45,500 to QuickGadget Store that I did not make. The card is still with me and I never shared my details. Please block it and call me on +94 70 000 0001 or write to nimal.perera@example.com.",
+  "customer": {
+    "name": "Nimal Perera",
+    "phone": "+94 70 000 0001",
+    "email": "nimal.perera@example.com",
+    "address": "No. 12/3, Flower Road, Exampletown",
+    "account_number": "ACC-9900112",
+    "card_number": "4111 1111 1111 1111",
+    "national_id": "199012345678"
+  }
+}

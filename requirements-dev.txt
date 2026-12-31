@@ -1,0 +1,5 @@
+-r ml/requirements.txt
+boto3==1.45.11
+pytest==9.2.0
+cfn-lint==1.64.0
+moto[sagemaker,s3,sts]==5.2.7

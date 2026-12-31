@@ -1,0 +1,46 @@
+name: 3. Deploy an approved model
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Approved registry version number, for example 1. For a rollback, enter the older version
+        type: string
+        required: true
+      mode:
+        description: '"realtime" needs an endpoint instance quota and bills while idle'
+        type: choice
+        options: [serverless, realtime]
+        default: serverless
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: dispute-triage-deploy
+
+env:
+  AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+  VERSION: ${{ inputs.version }}
+  MODE: ${{ inputs.mode }}
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7.1.0
+        with: {python-version: '3.13'}
+      - run: pip install boto3==1.45.11
+      - name: Sign in to AWS with a short-lived token
+        uses: aws-actions/configure-aws-credentials@v6.3.3
+        with:
+          role-to-assume: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/dispute-triage-github-deploy
+          aws-region: ${{ env.AWS_REGION }}
+          allowed-account-ids: ${{ vars.AWS_ACCOUNT_ID }}
+      - name: Check approval, deploy and verify
+        run: python scripts/deploy_approved.py "$VERSION" --mode "$MODE"

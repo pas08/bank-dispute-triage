@@ -1,0 +1,53 @@
+name: 2. Train and register a candidate
+
+on:
+  workflow_dispatch:
+    inputs:
+      candidate:
+        description: Use "degraded" to show the cloud gate rejecting a bad model
+        type: choice
+        options: [standard, degraded]
+        default: standard
+      compute:
+        description: Where the pipeline steps run. "jobs" needs SageMaker instance quotas
+        type: choice
+        options: [lambda, jobs]
+        default: lambda
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: dispute-triage-train
+
+env:
+  AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+  COMPUTE: ${{ inputs.compute }}
+  CANDIDATE: ${{ inputs.candidate }}
+  RELEASE: v${{ github.run_number }}
+  IMAGE_TAG: ${{ github.run_id }}-${{ github.run_attempt }}
+
+jobs:
+  train:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7.1.0
+        with: {python-version: '3.13'}
+      - run: pip install boto3==1.45.11
+      - name: Sign in to AWS with a short-lived token
+        uses: aws-actions/configure-aws-credentials@v6.3.3
+        with:
+          role-to-assume: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/dispute-triage-github-build
+          aws-region: ${{ env.AWS_REGION }}
+          allowed-account-ids: ${{ vars.AWS_ACCOUNT_ID }}
+      - name: Build and push images
+        run: bash scripts/publish_images.sh | tee -a "$GITHUB_ENV"
+      - name: Run the SageMaker pipeline
+        run: >-
+          python scripts/launch_pipeline.py --release "$RELEASE" --profile "$CANDIDATE" --compute "$COMPUTE"
+          --serving-image "$SERVING_IMAGE" --step-image "$STEP_IMAGE" --commit "$GITHUB_SHA"
