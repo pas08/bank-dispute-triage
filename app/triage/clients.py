@@ -1,14 +1,14 @@
 """Calls to the two model services. Both use short timeouts and signed requests."""
 
 import json
-import os
 
 import boto3
 from botocore.config import Config
 from botocore.exceptions import BotoCoreError, ClientError
 
+from .settings import MODEL_ID, REGION
+
 TEAMS = {"fraud", "merchant_dispute", "atm_cash", "fees_billing"}
-DEFAULT_MODEL_ID = "us.amazon.nova-2-lite-v1:0"
 UNREACHABLE = "http://127.0.0.1:9"  # nothing listens here, used by the outage drills
 
 SYSTEM_PROMPT = """You write case summaries for agents in a bank's card operations team.
@@ -34,13 +34,9 @@ class GuardrailBlocked(RuntimeError):
     pass
 
 
-def _region():
-    return os.environ.get("AWS_REGION") or os.environ.get("AWS_DEFAULT_REGION") or "us-east-1"
-
-
 def _client(service, read_timeout, outage=False):
     return boto3.client(
-        service, region_name=_region(), endpoint_url=UNREACHABLE if outage else None,
+        service, region_name=REGION, endpoint_url=UNREACHABLE if outage else None,
         config=Config(connect_timeout=3, read_timeout=read_timeout,
                       retries={"total_max_attempts": 2, "mode": "standard"}))
 
@@ -95,7 +91,7 @@ class Summariser:
         if not guardrail_id or not guardrail_version:
             raise ValueError("A Bedrock guardrail ID and version are required")
         self.guardrail = {"guardrailIdentifier": guardrail_id, "guardrailVersion": guardrail_version, "trace": "enabled"}
-        self.model_id = model_id or DEFAULT_MODEL_ID
+        self.model_id = model_id or MODEL_ID
         self.client = client or _client("bedrock-runtime", 20, outage)
 
     def write(self, masked_text, team, correction=None):

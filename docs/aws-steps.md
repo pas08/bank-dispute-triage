@@ -1,12 +1,12 @@
 # AWS steps from zero
 
-Do these in order. Everything runs in your browser, in the Region **US East (N. Virginia), us-east-1**.
+Do these in order. Everything runs in your browser, in the Region **Asia Pacific (Mumbai), ap-south-1**.
 Button names can differ slightly on your screen.
 
 ## 1. Sign in and open CloudShell
 
 1. Go to https://console.aws.amazon.com and sign in.
-2. At the top right, open the Region list and choose **US East (N. Virginia) us-east-1**.
+2. At the top right, open the Region list and choose **Asia Pacific (Mumbai) ap-south-1**.
 3. At the bottom left of the page, click **CloudShell**. Wait for a line that ends with `$`.
 4. Paste this and press Enter. It should print a 12-digit account number.
 
@@ -19,11 +19,19 @@ Button names can differ slightly on your screen.
 Paste this in CloudShell:
 
 ```bash
-aws bedrock-runtime converse --region us-east-1 --model-id us.amazon.nova-2-lite-v1:0 \
+aws bedrock-runtime converse --region ap-south-1 --model-id qwen.qwen3-next-80b-a3b \
   --messages '[{"role":"user","content":[{"text":"Say hello"}]}]' --query output.message.content
 ```
 
-A greeting means that it works. If you get an error, stop and check it before you go on.
+A greeting means that it works. If you get an error, try the second model:
+
+```bash
+aws bedrock-runtime converse --region ap-south-1 --model-id global.amazon.nova-2-lite-v1:0 \
+  --messages '[{"role":"user","content":[{"text":"Say hello"}]}]' --query output.message.content
+```
+
+If only the second model answers, change `BEDROCK_MODEL_ID` in `config/aws.env` to its name before step 3.
+If neither answers, stop and check the error before you go on.
 
 ## 3. Create the AWS resources
 
@@ -118,4 +126,4 @@ Type `dispute-triage` when it asks. If you see an error, run it again after a mi
 | `ROLLBACK_COMPLETE` during step 3 | Run `aws cloudformation delete-stack --stack-name dispute-triage-foundation`, wait a minute, and repeat step 3 |
 | `An earlier first deployment failed` | Run the delete command that the message shows, wait a minute, and deploy again |
 | `ResourceLimitExceeded` | Use `lambda` in workflow 2 and `serverless` in workflow 3 |
-| `foundation_model_unavailable` in a normal run | Repeat step 2. To use another model, set `BEDROCK_MODEL_ID` |
+| `foundation_model_unavailable` in a normal run | Repeat step 2. To use another model, change `BEDROCK_MODEL_ID` in `config/aws.env` |

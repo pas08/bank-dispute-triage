@@ -6,7 +6,8 @@ if [[ "$#" != 1 || ! "$1" =~ ^[A-Za-z0-9-]+/[A-Za-z0-9_.-]+$ ]]; then
   echo "Usage: bash scripts/setup_aws.sh OWNER/REPOSITORY" >&2
   exit 2
 fi
-export AWS_PAGER="" AWS_REGION="${AWS_REGION:-us-east-1}"
+set -a; source config/aws.env; set +a  # the Region
+export AWS_PAGER=""
 project="${PROJECT:-dispute-triage}"
 owner="${1%%/*}" name="${1#*/}"
 account=$(aws sts get-caller-identity --query Account --output text)

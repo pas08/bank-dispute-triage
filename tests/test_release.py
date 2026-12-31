@@ -17,7 +17,7 @@ import lambda_step
 import launch_pipeline
 import verify_endpoint
 
-ACCOUNT, REGION = "123456789012", "us-east-1"
+ACCOUNT, REGION = "123456789012", common.REGION
 BUCKET = f"{common.PROJECT}-{ACCOUNT}-{REGION}"
 IMAGE = f"{ACCOUNT}.dkr.ecr.{REGION}.amazonaws.com/{common.PROJECT}@sha256:" + "a" * 64
 
@@ -65,7 +65,7 @@ def test_an_approved_version_with_a_foreign_image_is_blocked():
 @pytest.mark.parametrize("profile,registered", [("standard", True), ("degraded", False)])
 def test_lambda_steps_feed_the_gate(profile, registered):
     s3 = boto3.client("s3")
-    s3.create_bucket(Bucket=BUCKET)
+    s3.create_bucket(Bucket=BUCKET, CreateBucketConfiguration={"LocationConstraint": REGION})
     s3.upload_file(str(ROOT / "data/disputes.csv"), BUCKET, "training-data/disputes.csv")
     event = {"bucket": BUCKET, "executionId": "run1", "dataUri": f"s3://{BUCKET}/training-data/disputes.csv"}
     trained = lambda_step.handler({**event, "step": "train", "version": "v1", "profile": profile}, None)

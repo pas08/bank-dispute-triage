@@ -411,6 +411,7 @@ Resources:
                 Action: bedrock:InvokeModel
                 Resource:
                   - !Sub 'arn:${AWS::Partition}:bedrock:*::foundation-model/amazon.nova-*'
+                  - !Sub 'arn:${AWS::Partition}:bedrock:*::foundation-model/qwen.*'
                   - !Sub 'arn:${AWS::Partition}:bedrock:*::foundation-model/anthropic.claude-haiku-*'
                   - !Sub 'arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/*'
               - Effect: Allow

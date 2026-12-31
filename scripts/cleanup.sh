@@ -3,7 +3,9 @@
 #   bash scripts/cleanup.sh endpoint   delete only the endpoint
 #   bash scripts/cleanup.sh all        delete the endpoint, pipeline, registry, images and data
 set -euo pipefail
-export AWS_PAGER="" AWS_REGION="${AWS_REGION:-us-east-1}"
+cd "$(dirname "$0")/.."
+set -a; source config/aws.env; set +a  # the Region
+export AWS_PAGER=""
 project="${PROJECT:-dispute-triage}"
 scope="${1:-}"
 [[ "$scope" == endpoint || "$scope" == all ]] || { echo "Usage: bash scripts/cleanup.sh endpoint|all" >&2; exit 2; }

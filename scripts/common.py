@@ -1,10 +1,13 @@
 """Shared names and evidence output for the release scripts."""
 
 import os
+from pathlib import Path
+import re
 
 PROJECT = os.environ.get("PROJECT", "dispute-triage")
 GROUP = f"{PROJECT}-registry"
-REGION = os.environ.get("AWS_REGION") or os.environ.get("AWS_DEFAULT_REGION") or "us-east-1"
+_SETTINGS = (Path(__file__).resolve().parents[1] / "config" / "aws.env").read_text(encoding="utf-8")
+REGION = re.search(r"^AWS_REGION=(\S+)$", _SETTINGS, re.M)[1]
 
 
 def report(markdown):

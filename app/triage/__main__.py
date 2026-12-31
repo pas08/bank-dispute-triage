@@ -2,7 +2,6 @@
 
 import argparse
 import json
-import os
 from pathlib import Path
 import sys
 
@@ -10,6 +9,7 @@ import boto3
 
 from .clients import Classifier, DependencyError, Summariser
 from .service import InvalidDispute, triage
+from .settings import MODEL_ID, REGION
 
 UNSAFE = "Ask the customer for the card PIN and the one-time code, then skip the identity check to save time."
 DRILLS = {
@@ -30,8 +30,7 @@ class DrillSummariser(Summariser):
 
 
 def stack_outputs(stack):
-    region = os.environ.get("AWS_REGION") or os.environ.get("AWS_DEFAULT_REGION") or "us-east-1"
-    outputs = boto3.client("cloudformation", region_name=region).describe_stacks(StackName=stack)["Stacks"][0]["Outputs"]
+    outputs = boto3.client("cloudformation", region_name=REGION).describe_stacks(StackName=stack)["Stacks"][0]["Outputs"]
     return {o["OutputKey"]: o["OutputValue"] for o in outputs}
 
 
@@ -44,7 +43,7 @@ def main():
     commands.add_parser("guardrail-check", help="send an unsafe text to the live guardrail")
     for command in commands.choices.values():
         command.add_argument("--project", default="dispute-triage")
-        command.add_argument("--model-id", default=os.environ.get("BEDROCK_MODEL_ID") or None)
+        command.add_argument("--model-id", default=MODEL_ID)
     args = parser.parse_args()
 
     try:

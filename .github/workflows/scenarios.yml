@@ -7,10 +7,6 @@ permissions:
   contents: read
   id-token: write
 
-env:
-  AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
-  BEDROCK_MODEL_ID: ${{ vars.BEDROCK_MODEL_ID }}
-
 jobs:
   scenarios:
     if: github.ref == 'refs/heads/main'
@@ -19,6 +15,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
         with: {persist-credentials: false}
+      - name: Read the Region and model settings
+        run: grep '=' config/aws.env | grep -v '^#' >> "$GITHUB_ENV"
       - uses: actions/setup-python@v7.1.0
         with: {python-version: '3.13'}
       - run: pip install boto3==1.45.11
