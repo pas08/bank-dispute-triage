@@ -119,3 +119,8 @@ def test_scenarios_repeat_only_throttled_runs(monkeypatch):
         answers = iter(runs)
         monkeypatch.setattr(run_scenarios, "run_once", lambda arguments: next(answers))
         assert run_scenarios.run_scenario([])[2] == expected
+
+
+def test_reports_leave_out_the_account_number():
+    text = f"arn:aws:sagemaker:{REGION}:{ACCOUNT}:pipeline/x s3://{BUCKET}/model.tar.gz"
+    assert ACCOUNT not in common.hide_account(text)

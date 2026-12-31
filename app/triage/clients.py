@@ -36,7 +36,11 @@ class DependencyError(RuntimeError):
 
 
 class GuardrailBlocked(RuntimeError):
-    pass
+    """A safety filter stopped a text. policies names the rules that fired, without any text."""
+
+    def __init__(self, reason, policies=()):
+        super().__init__(reason)
+        self.policies = list(policies)
 
 
 def _client(service, read_timeout, outage=False):
@@ -89,6 +93,18 @@ def _guardrail_actions(value):
             yield from _guardrail_actions(item)
 
 
+def _blocking_policies(assessments):
+    """Names such as topicPolicy:Unsafe card handling. Matched text is left out."""
+    names = set()
+    for assessment in assessments:
+        for policy, groups in assessment.items():
+            for items in groups.values() if isinstance(groups, dict) else ():
+                for item in items if isinstance(items, list) else ():
+                    if isinstance(item, dict) and item.get("action") == "BLOCKED":
+                        names.add(f"{policy}:{item.get('name') or item.get('type') or 'word'}")
+    return sorted(names)
+
+
 class Guardrail:
     """Bedrock Guardrails as a separate check. It works on any text, whichever model wrote it."""
 
@@ -99,7 +115,7 @@ class Guardrail:
         self.client = client or _client("bedrock-runtime", 20)
 
     def assess(self, text, source):
-        """Return (action, policy actions, text after masking)."""
+        """Return (action, policy actions, text after masking, names of blocking policies)."""
         try:
             response = self.client.apply_guardrail(
                 guardrailIdentifier=self.id, guardrailVersion=self.version,
@@ -107,16 +123,17 @@ class Guardrail:
         except (ClientError, BotoCoreError) as error:
             raise DependencyError(f"Guardrail{_code(error)}") from error
         masked = "".join(item.get("text", "") for item in response.get("outputs", []))
-        return response["action"], sorted(set(_guardrail_actions(response.get("assessments", [])))), masked
+        assessments = response.get("assessments", [])
+        return response["action"], sorted(set(_guardrail_actions(assessments))), masked, _blocking_policies(assessments)
 
     def check(self, text, source):
         """Return (text to use, was it masked), or raise GuardrailBlocked."""
-        action, details, masked = self.assess(text, source)
+        action, details, masked, policies = self.assess(text, source)
         if action == "NONE":
             return text, False
         # Blocking and masking share one action. Only a proven mask may continue.
         if set(details) - {"NONE"} != {"ANONYMIZED"} or not masked:
-            raise GuardrailBlocked("guardrail_blocked")
+            raise GuardrailBlocked("guardrail_blocked", [f"{source}:{policy}" for policy in policies])
         return masked, True
 
 

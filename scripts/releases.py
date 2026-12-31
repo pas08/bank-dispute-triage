@@ -11,7 +11,7 @@ import json
 
 import boto3
 
-from common import GROUP, REGION
+from common import GROUP, REGION, hide_account
 
 
 def main():
@@ -37,14 +37,14 @@ def main():
         status = "Approved" if args.action == "approve" else "Rejected"
         client.update_model_package(ModelPackageArn=arn, ModelApprovalStatus=status, ApprovalDescription=args.reason)
     package = client.describe_model_package(ModelPackageName=arn)
-    print(json.dumps({
+    print(hide_account(json.dumps({
         "version": args.version,
         "approval": package["ModelApprovalStatus"],
         "reason": package.get("ApprovalDescription"),
         "metadata": package.get("CustomerMetadataProperties"),
         "model": package["InferenceSpecification"]["Containers"][0].get("ModelDataUrl"),
         "evaluation": package.get("ModelMetrics", {}).get("ModelQuality", {}).get("Statistics", {}).get("S3Uri"),
-    }, indent=2))
+    }, indent=2)))
 
 
 if __name__ == "__main__":

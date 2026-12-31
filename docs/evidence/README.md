@@ -2,9 +2,9 @@
 
 | Rubric item | Evidence |
 |---|---|
-| Automated cloud ML pipeline | TODO: link to the workflow 2 run, `pipeline-run.png` |
-| Registration gate and failure test | [Local test output](local-gate-test.txt), TODO: link to the degraded cloud run, `gate-rejected.png` |
-| Registry, versioning and approval | TODO: `registry-approved.png`, and link to the blocked deployment run |
+| Automated cloud ML pipeline | [Workflow 2 run](https://github.com/pas08/bank-dispute-triage/actions/runs/52982889033): the SageMaker pipeline trained, evaluated and registered version 1 |
+| Registration gate and failure test | [Local test output](local-gate-test.txt), [cloud run with a degraded model](https://github.com/pas08/bank-dispute-triage/actions/runs/52988451374): rejected by the gate, nothing registered |
+| Registry, versioning and approval | [approval of version 1](registry-approved.png), [deployment of the unapproved version](https://github.com/pas08/bank-dispute-triage/actions/runs/52989382563): blocked, so this run fails on purpose |
 | Separate CI/CD deployment | TODO: link to the workflow 3 run |
 | Authenticated inference and verification | TODO: the workflow 3 summary, `endpoint-verified.png` |
 | Rollback strategy | [Technical note](../technical-note.pdf) |

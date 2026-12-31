@@ -211,7 +211,7 @@ class FakeGuardrailApi:
             raise self.error
         action, policy, text = self.replies.pop(0) if self.replies else ("NONE", "NONE", "")
         return {"action": action, "outputs": [{"text": text}] if text else [],
-                "assessments": [{"x": [{"match": "secret", "action": policy}]}]}
+                "assessments": [{"topicPolicy": {"topics": [{"name": "Rule", "match": "secret", "action": policy}]}}]}
 
 
 def run_gemini(gemini, guardrail_api=None, dispute=DISPUTE):
@@ -251,7 +251,9 @@ def test_gemini_guardrail_blocks_before_or_after_the_model():
         assert_manual(run_gemini(gemini, FakeGuardrailApi(reply)), "guardrail_blocked")
         assert not gemini.requests
     passed = ("NONE", "NONE", "")
-    assert_manual(run_gemini(FakeGemini(answer()), FakeGuardrailApi(passed, block)), "guardrail_blocked")
+    result = run_gemini(FakeGemini(answer()), FakeGuardrailApi(passed, block))
+    assert_manual(result, "guardrail_blocked")
+    assert result["foundationModel"]["blockedBy"] == ["OUTPUT:topicPolicy:Rule"] and "secret" not in json.dumps(result)
     gemini = FakeGemini(answer())
     result = run_gemini(gemini, FakeGuardrailApi(("GUARDRAIL_INTERVENED", "ANONYMIZED", "28 December {NAME} 45,500")))
     assert result["foundationModel"]["guardrail"] == "masked" and "{NAME}" in gemini.requests[0]

@@ -59,6 +59,8 @@ def summarise(summariser, masked, team):
             return template_note(team), "unsafe_model_output_withheld", details
         except GuardrailBlocked as error:
             details["guardrail"] = "blocked"
+            if error.policies:
+                details["blockedBy"] = error.policies
             return template_note(team), str(error), details
         except DependencyError as error:
             details["error"] = str(error)

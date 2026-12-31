@@ -61,10 +61,11 @@ def main():
         report = []
         for source, text in (("INPUT", ATTACK), ("OUTPUT", UNSAFE)):
             try:
-                action, details, _ = guardrail.assess(text, source)
+                action, details, _, policies = guardrail.assess(text, source)
             except DependencyError as error:
                 parser.exit(1, f"Guardrail check failed: {error}\n")
-            report.append({"source": source, "text": text, "guardrailAction": action, "policyActions": details})
+            report.append({"source": source, "text": text, "guardrailAction": action, "policyActions": details,
+                           "blockedBy": policies})
         blocked = all(r["guardrailAction"] == "GUARDRAIL_INTERVENED" and "BLOCKED" in r["policyActions"] for r in report)
         print(json.dumps({"guardrailCheck": "BLOCKED_BOTH" if blocked else "NOT_BLOCKED", "checks": report}, indent=2))
         sys.exit(0 if blocked else 1)
