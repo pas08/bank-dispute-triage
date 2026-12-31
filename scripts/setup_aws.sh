@@ -6,7 +6,7 @@ if [[ "$#" != 1 || ! "$1" =~ ^[A-Za-z0-9-]+/[A-Za-z0-9_.-]+$ ]]; then
   echo "Usage: bash scripts/setup_aws.sh OWNER/REPOSITORY" >&2
   exit 2
 fi
-set -a; source config/aws.env; set +a  # the Region
+set -a; source config/settings.env; set +a  # the Region
 export AWS_PAGER=""
 project="${PROJECT:-dispute-triage}"
 owner="${1%%/*}" name="${1#*/}"

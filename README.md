@@ -4,7 +4,7 @@ A bank's card team receives disputes as free text. This prototype sends each dis
 and writes a case summary for the agent:
 
 1. A **custom ML model** on Amazon SageMaker predicts the team: fraud, merchant dispute, ATM and cash, or fees and billing.
-2. A **managed foundation model** on Amazon Bedrock writes a structured case summary.
+2. A **managed foundation model**, Google Gemini, writes a structured case summary. Amazon Bedrock Guardrails checks its input and output.
 3. If anything is uncertain, unsafe or unavailable, the dispute goes to **manual review** with a standard note.
 
 The system never decides who is right and never promises a refund. An agent does that.
@@ -36,7 +36,7 @@ bash scripts/gate_drill.sh     # a good model passes the gate, a bad model is re
 | Step | Where | Command or workflow |
 |---|---|---|
 | Set up storage, roles, registry and guardrail | AWS CloudShell | `bash scripts/setup_aws.sh OWNER/REPOSITORY` |
-| Add the variable `AWS_ACCOUNT_ID` | GitHub settings | No AWS keys are stored in GitHub |
+| Add the variable `AWS_ACCOUNT_ID` and the secret `GEMINI_API_KEY` | GitHub settings | No AWS keys are stored in GitHub |
 | Train, evaluate and register | GitHub Actions | **2. Train and register a candidate** |
 | Approve | AWS CloudShell | `python3 scripts/releases.py approve 1` |
 | Deploy and verify | GitHub Actions | **3. Deploy an approved model** |
@@ -63,9 +63,10 @@ The limits were set before training. The training set was extended once after th
 
 | Risk | Control | Code |
 |---|---|---|
-| Personal data reaches a model | Known customer fields and patterns are masked, then the text is scanned again. If anything is left, no model is called. The guardrail checks again | `app/triage/pii.py` |
-| The answer has the wrong shape or invented figures | Exact fields, allowed values, length limits, matching team, and no number that is missing from the dispute. One retry | `app/triage/validation.py` |
-| The answer is unsafe | Requests for a PIN or code, skipped identity checks, refund promises, links and personal data are withheld, with no retry. The guardrail also filters output | `validation.py`, `infra/foundation.yaml` |
+| Personal data reaches a model | Known customer fields and patterns are masked, then the text is scanned again. If anything is left, no model is called. The guardrail checks again before the text goes to Gemini | `app/triage/pii.py` |
+| The customer text tries to instruct the model | A rule in the application stops it before the language model. The guardrail's prompt-attack filter is the second layer | `validation.py`, `infra/foundation.yaml` |
+| The answer has the wrong shape or invented figures | A JSON schema is sent with the request, then the application checks exact fields, allowed values, length limits, matching team, and no number that is missing from the dispute. One retry | `app/triage/validation.py` |
+| The answer is unsafe | Requests for a PIN or code, skipped identity checks, refund promises, links and personal data are withheld, with no retry. The guardrail and Gemini's safety settings also filter | `validation.py`, `clients.py`, `infra/foundation.yaml` |
 | A model service fails | Short timeouts, at most two tries, then manual review with a template note | `clients.py`, `service.py` |
 | Classifier is unsure | A score below 0.45 goes to a person | `service.py` |
 
@@ -88,11 +89,22 @@ The limits were set before training. The training set was extended once after th
 | Setting | Where | Default |
 |---|---|---|
 | `AWS_ACCOUNT_ID` | GitHub repository variable | none, required |
-| `AWS_REGION` | `config/aws.env` | `ap-south-1` (Mumbai) |
-| `BEDROCK_MODEL_ID` | `config/aws.env`, or an environment variable for one run | `qwen.qwen3-next-80b-a3b`, called in Mumbai without a cross-Region profile |
-| `BEDROCK_MAX_TOKENS` | `config/aws.env` | `500` |
+| `GEMINI_API_KEY` | GitHub repository secret, or an environment variable in CloudShell | none, required. Never put it in a file |
+| `AWS_REGION` | `config/settings.env` | `ap-south-1` (Mumbai) |
+| `FM_PROVIDER` | `config/settings.env` | `gemini`. `bedrock` is the other choice |
+| `GEMINI_MODEL_ID`, `BEDROCK_MODEL_ID` | `config/settings.env` | `gemini-3.5-flash-lite`, `qwen.qwen3-next-80b-a3b` |
+| `FM_MAX_TOKENS` | `config/settings.env` | `600` |
+| `GUARDRAIL` | `config/settings.env` | `on`. If it is on and cannot be reached, the dispute goes to manual review |
 | Pipeline compute | Workflow 2 input | `lambda`, which needs no SageMaker instance quota |
 | Endpoint type | Workflow 3 input | `serverless`, which costs nothing while idle |
+
+## Why Gemini and not a Bedrock model
+
+The first design used a Bedrock model. AWS refused every Bedrock model call from the new account used for this project, because of its token quota.
+The application therefore has two interchangeable providers with the same masking, validation and fallback. Gemini is the default. The Bedrock provider has only been tested against stand-ins.
+
+Google may use text sent to the free Gemini tier to improve its products, and people may read it
+([terms](https://ai.google.dev/gemini-api/terms)). This project sends only masked, made-up disputes. Real disputes would need a paid tier and the bank's approval.
 
 ## Known limits
 

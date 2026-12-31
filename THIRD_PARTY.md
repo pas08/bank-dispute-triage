@@ -12,7 +12,7 @@ Two MIT-licensed workshop repositories were the starting point:
 | `pipeline/definition.py` | Job, condition and registration step structure adapted. The gate rules, Lambda mode and metadata are new |
 | `infra/foundation.yaml`, `infra/serving.yaml` | Role policies and the endpoint tagging approach adapted. The combined stack, guardrail policy, app role and serverless mode are new |
 | `scripts/deploy_approved.py`, `scripts/publish_images.sh`, `scripts/setup_aws.sh` | Approval checks, image push options and GitHub sign-in setup adapted and rewritten |
-| `app/triage/clients.py` | The idea of a guarded Bedrock Converse call comes from the Bedrock workshop. The code is new |
+| `app/triage/clients.py` | The idea of a guarded Bedrock Converse call comes from the Bedrock workshop. The code, including the Gemini provider, is new |
 | Everything else | New for this project |
 
 New for this project: the card dispute use case, the synthetic disputes and scenario-level split, the release

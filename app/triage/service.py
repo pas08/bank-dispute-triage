@@ -5,7 +5,7 @@ from pathlib import Path
 
 from . import pii
 from .clients import DependencyError, GuardrailBlocked
-from .validation import InvalidOutput, UnsafeOutput, validate
+from .validation import InvalidOutput, UnsafeOutput, looks_like_injection, validate
 
 MAX_TEXT = 4000
 REVIEW_QUEUE = "card_operations_review"
@@ -43,7 +43,9 @@ def template_note(team):
 
 def summarise(summariser, masked, team):
     """Return (note, review reason or None, details)."""
-    details = {"modelId": summariser.model_id, "attempts": 0, "guardrail": "not_reached"}
+    details = {"provider": summariser.provider, "modelId": summariser.model_id, "attempts": 0, "guardrail": "not_reached"}
+    if looks_like_injection(masked):
+        return template_note(team), "prompt_injection_suspected", details
     correction = None
     for attempt in (1, 2):
         details["attempts"] = attempt
@@ -55,9 +57,9 @@ def summarise(summariser, masked, team):
         except UnsafeOutput as error:
             details["withheld"] = str(error)
             return template_note(team), "unsafe_model_output_withheld", details
-        except GuardrailBlocked:
+        except GuardrailBlocked as error:
             details["guardrail"] = "blocked"
-            return template_note(team), "guardrail_blocked", details
+            return template_note(team), str(error), details
         except DependencyError as error:
             details["error"] = str(error)
             return template_note(team), "foundation_model_unavailable", details

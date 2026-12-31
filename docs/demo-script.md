@@ -1,7 +1,7 @@
 # Demo script, under 5 minutes
 
 Before you record: complete steps 1 to 9 in [aws-steps.md](aws-steps.md), open CloudShell in the repository folder, and make the text larger.
-Run each command once beforehand, because the first call to a sleeping serverless endpoint is slow. Do not show billing pages or keys.
+Run each command once beforehand, because the first call to a sleeping serverless endpoint is slow. Do not show billing pages or keys. Enter the Gemini key (step 9 in the AWS steps) before you start recording.
 
 | Time | Show | Say |
 |---|---|---|
@@ -13,6 +13,6 @@ Run each command once beforehand, because the first call to a sleeping serverles
 | 1:55 | `python3 scripts/verify_endpoint.py` | A signed call works and returns the approved release. An unsigned call is refused |
 | 2:25 | `PYTHONPATH=app python3 -m triage run events/card-fraud.json` | Point to `textSentToModels`: the personal details are masked. Then show the team and the case summary |
 | 3:15 | `PYTHONPATH=app python3 -m triage run events/atm-cash.json --simulate unsafe-output` | The answer asks for a PIN, so it is withheld and a person reviews the dispute |
-| 3:45 | `PYTHONPATH=app python3 -m triage run events/card-fraud.json --simulate bedrock-outage` | Bedrock cannot be reached, so the dispute keeps its predicted team and gets a safe template note |
-| 4:15 | GitHub, workflow 4 summary | All scenarios, including the live guardrail check |
+| 3:45 | `PYTHONPATH=app python3 -m triage run events/card-fraud.json --simulate model-outage` | The language model cannot be reached, so the dispute keeps its predicted team and gets a safe template note |
+| 4:15 | GitHub, workflow 4 summary | All scenarios. The last row shows the live guardrail blocking an attack and an unsafe answer |
 | 4:35 | The rollback section of the technical note | How to return to the previous approved version and verify it |

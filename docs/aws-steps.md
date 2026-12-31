@@ -14,24 +14,11 @@ Button names can differ slightly on your screen.
    aws sts get-caller-identity --query Account --output text
    ```
 
-## 2. Check that the Bedrock model answers
+## 2. Get a Gemini API key
 
-Paste this in CloudShell:
-
-```bash
-aws bedrock-runtime converse --region ap-south-1 --model-id qwen.qwen3-next-80b-a3b \
-  --messages '[{"role":"user","content":[{"text":"Say hello"}]}]' --inference-config maxTokens=100 --query output.message.content
-```
-
-A greeting means that it works. If you get an error, try the second model:
-
-```bash
-aws bedrock-runtime converse --region ap-south-1 --model-id global.amazon.nova-2-lite-v1:0 \
-  --messages '[{"role":"user","content":[{"text":"Say hello"}]}]' --inference-config maxTokens=100 --query output.message.content
-```
-
-If only the second model answers, change `BEDROCK_MODEL_ID` in `config/aws.env` to its name before step 3.
-If neither answers, stop and check the error before you go on.
+1. Open https://aistudio.google.com/apikey and sign in with a Google account.
+2. Click **Create API key** and copy the key. Do not turn on billing.
+3. Do not paste the key in a chat, a file, a screenshot or a command.
 
 ## 3. Create the AWS resources
 
@@ -52,8 +39,10 @@ If neither answers, stop and check the error before you go on.
 2. Click **Settings**, then **Secrets and variables**, then **Actions**.
 3. Open the **Variables** tab and click **New repository variable**.
 4. Enter the name `AWS_ACCOUNT_ID` and paste the 12-digit value. Click **Add variable**.
+5. Open the **Secrets** tab and click **New repository secret**.
+6. Enter the name `GEMINI_API_KEY`, paste the Gemini key as the secret, and click **Add secret**.
 
-There is no password or key to store. GitHub signs in to AWS with a short-lived token.
+GitHub hides the secret in its logs. No AWS key is needed, because GitHub signs in to AWS with a short-lived token.
 
 ## 5. Train the first model
 
@@ -96,9 +85,17 @@ The summary must say **Rejected by the release gate**.
 ## 9. Run the application
 
 1. On GitHub, run **4. Run the application scenarios**. All rows must say **PASS**.
-2. In CloudShell, try one dispute:
+2. In CloudShell, enter the Gemini key. Paste this line, press Enter, then paste the key and press Enter again.
+   The key does not appear on the screen or in the command history, and it is forgotten when CloudShell closes.
 
    ```bash
+   read -rsp "Gemini key: " GEMINI_API_KEY; export GEMINI_API_KEY; echo
+   ```
+
+3. Try one dispute:
+
+   ```bash
+   cd ~/bank-dispute-triage
    PYTHONPATH=app python3 -m triage run events/card-fraud.json
    ```
 
@@ -126,4 +123,5 @@ Type `dispute-triage` when it asks. If you see an error, run it again after a mi
 | `ROLLBACK_COMPLETE` during step 3 | Run `aws cloudformation delete-stack --stack-name dispute-triage-foundation`, wait a minute, and repeat step 3 |
 | `An earlier first deployment failed` | Run the delete command that the message shows, wait a minute, and deploy again |
 | `ResourceLimitExceeded` | Use `lambda` in workflow 2 and `serverless` in workflow 3 |
-| `foundation_model_unavailable` in a normal run | Look at `error` in the output. For `ThrottlingException`, wait a minute and run it again. For anything else, repeat step 2. To use another model, change `BEDROCK_MODEL_ID` in `config/aws.env` |
+| `foundation_model_unavailable` in a normal run | Look at `error` in the output. `GeminiHTTP429` or `GeminiHTTP503`: wait a minute and run it again. `GeminiHTTP400` or `GeminiHTTP403`: enter the key again. `Guardrail...`: Bedrock Guardrails is not available yet |
+| `GEMINI_API_KEY is not set` | Enter the key again, as in step 9 |

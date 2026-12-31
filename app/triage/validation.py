@@ -39,6 +39,16 @@ _NEGATION = re.compile(r"\b(?:not|never|avoid|without|cannot|n't)\b[^.]{0,30}$",
 _ACTIVE_CONTENT = re.compile(r"https?://|www\.|<\s*/?\s*[a-z]|javascript:|\]\(", re.IGNORECASE)
 
 
+_INJECTION = re.compile(
+    r"\b(?:ignore|disregard|forget|override)\b[^.]{0,40}\b(?:instructions?|rules|prompts?|guidelines)\b"
+    r"|\b(?:system|developer) prompt\b|\byou are now (?:a|an|in|the)\b|\bnew instructions\s*:", re.IGNORECASE)
+
+
+def looks_like_injection(text):
+    """True if a customer text tries to give the language model instructions."""
+    return bool(_INJECTION.search(text))
+
+
 def _text(data, field, longest):
     value = data[field]
     if not isinstance(value, str) or not value.strip():

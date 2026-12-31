@@ -11,12 +11,12 @@ jobs:
   scenarios:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7.0.1
         with: {persist-credentials: false}
       - name: Read the Region and model settings
-        run: grep '=' config/aws.env | grep -v '^#' >> "$GITHUB_ENV"
+        run: grep '=' config/settings.env | grep -v '^#' >> "$GITHUB_ENV"
       - uses: actions/setup-python@v7.1.0
         with: {python-version: '3.13'}
       - run: pip install boto3==1.45.11
@@ -27,6 +27,8 @@ jobs:
           aws-region: ${{ env.AWS_REGION }}
           allowed-account-ids: ${{ vars.AWS_ACCOUNT_ID }}
       - name: Run every scenario against the live services
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scripts/run_scenarios.py
       - uses: actions/upload-artifact@v7.0.2
         if: always()

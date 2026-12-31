@@ -6,7 +6,7 @@ import re
 
 PROJECT = os.environ.get("PROJECT", "dispute-triage")
 GROUP = f"{PROJECT}-registry"
-_SETTINGS = (Path(__file__).resolve().parents[1] / "config" / "aws.env").read_text(encoding="utf-8")
+_SETTINGS = (Path(__file__).resolve().parents[1] / "config" / "settings.env").read_text(encoding="utf-8")
 REGION = re.search(r"^AWS_REGION=(\S+)$", _SETTINGS, re.M)[1]
 
 

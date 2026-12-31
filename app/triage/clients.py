@@ -1,12 +1,17 @@
-"""Calls to the two model services. Both use short timeouts and signed requests."""
+"""Calls to the model services, all with short timeouts. AWS calls are signed."""
 
+from http.client import HTTPException
 import json
+import time
+import urllib.error
+import urllib.request
 
 import boto3
 from botocore.config import Config
 from botocore.exceptions import BotoCoreError, ClientError
 
-from .settings import MAX_TOKENS, MODEL_ID, REGION
+from .settings import MAX_TOKENS, MODEL_IDS, REGION
+from .validation import CARD_STATUS
 
 TEAMS = {"fraud", "merchant_dispute", "atm_cash", "fees_billing"}
 UNREACHABLE = "http://127.0.0.1:9"  # nothing listens here, used by the outage drills
@@ -84,28 +89,61 @@ def _guardrail_actions(value):
             yield from _guardrail_actions(item)
 
 
-class Summariser:
-    """The managed foundation model on Amazon Bedrock, always behind a guardrail."""
+class Guardrail:
+    """Bedrock Guardrails as a separate check. It works on any text, whichever model wrote it."""
 
-    def __init__(self, guardrail_id, guardrail_version, model_id=None, client=None, outage=False):
-        if not guardrail_id or not guardrail_version:
+    def __init__(self, guardrail_id, version, client=None):
+        if not guardrail_id or not version:
             raise ValueError("A Bedrock guardrail ID and version are required")
-        self.guardrail = {"guardrailIdentifier": guardrail_id, "guardrailVersion": guardrail_version, "trace": "enabled"}
-        self.model_id = model_id or MODEL_ID
+        self.id, self.version = guardrail_id, version
+        self.client = client or _client("bedrock-runtime", 20)
+
+    def assess(self, text, source):
+        """Return (action, policy actions, text after masking)."""
+        try:
+            response = self.client.apply_guardrail(
+                guardrailIdentifier=self.id, guardrailVersion=self.version,
+                source=source, content=[{"text": {"text": text}}])
+        except (ClientError, BotoCoreError) as error:
+            raise DependencyError(f"Guardrail{_code(error)}") from error
+        masked = "".join(item.get("text", "") for item in response.get("outputs", []))
+        return response["action"], sorted(set(_guardrail_actions(response.get("assessments", [])))), masked
+
+    def check(self, text, source):
+        """Return (text to use, was it masked), or raise GuardrailBlocked."""
+        action, details, masked = self.assess(text, source)
+        if action == "NONE":
+            return text, False
+        # Blocking and masking share one action. Only a proven mask may continue.
+        if set(details) - {"NONE"} != {"ANONYMIZED"} or not masked:
+            raise GuardrailBlocked("guardrail_blocked")
+        return masked, True
+
+
+def _request(team, correction):
+    text = f"Assigned team: {team}\nReturn the JSON object for the dispute above."
+    return text + (f"\nYour previous answer was rejected: {correction}." if correction else "")
+
+
+class BedrockSummariser:
+    """A managed foundation model on Amazon Bedrock, called through its guardrail."""
+
+    provider = "bedrock"
+
+    def __init__(self, guardrail, model_id=None, client=None, outage=False):
+        self.guardrail = {"guardrailIdentifier": guardrail.id, "guardrailVersion": guardrail.version, "trace": "enabled"}
+        self.model_id = model_id or MODEL_IDS["bedrock"]
         self.client = client or _client("bedrock-runtime", 20, outage)
 
     def write(self, masked_text, team, correction=None):
         """Return (raw text, guardrail status)."""
-        request = f"Assigned team: {team}\nReturn the JSON object for the dispute above."
-        if correction:
-            request += f"\nYour previous answer was rejected: {correction}."
         try:
             response = self.client.converse(
                 modelId=self.model_id,
                 system=[{"text": SYSTEM_PROMPT}],
                 messages=[{"role": "user", "content": [
                     {"guardContent": {"text": {"text": masked_text}}},
-                    {"text": request},
+                    {"text": _request(team, correction)},
                 ]}],
                 inferenceConfig={"maxTokens": MAX_TOKENS, "temperature": 0.0},
                 guardrailConfig=self.guardrail)
@@ -124,13 +162,80 @@ class Summariser:
             raise DependencyError("InvalidBedrockResponse") from error
         return text, status
 
-    def check_output(self, text):
-        """Ask the live guardrail to judge a text as if a model had written it."""
+
+def _schema(team):
+    text = {"type": "string"}
+    fields = {
+        "assigned_team": {"type": "string", "enum": [team]},
+        "summary": text,
+        "key_facts": {"type": "array", "items": text, "minItems": 1, "maxItems": 5},
+        "card_status": {"type": "string", "enum": sorted(CARD_STATUS)},
+        "case_note": text,
+        "missing_information": {"type": "array", "items": text, "maxItems": 5},
+    }
+    return {"type": "object", "properties": fields, "required": list(fields), "additionalProperties": False}
+
+
+class GeminiSummariser:
+    """A managed foundation model on the Gemini API. Bedrock Guardrails checks both sides when it is given."""
+
+    provider = "gemini"
+    BLOCKED = {"SAFETY", "BLOCKLIST", "PROHIBITED_CONTENT", "SPII"}
+    CATEGORIES = ("HARASSMENT", "HATE_SPEECH", "SEXUALLY_EXPLICIT", "DANGEROUS_CONTENT")
+
+    def __init__(self, api_key, guardrail=None, model_id=None, post=None, outage=False):
+        self.guardrail, self.model_id = guardrail, model_id or MODEL_IDS["gemini"]
+        self.post = post or self._post
+        self._key = api_key
+        self._base = UNREACHABLE if outage else "https://generativelanguage.googleapis.com"
+
+    def _post(self, body):
+        """Send one request, with one more try if the service is unreachable or overloaded."""
+        request = urllib.request.Request(
+            f"{self._base}/v1beta/models/{self.model_id}:generateContent", data=json.dumps(body).encode(),
+            headers={"Content-Type": "application/json", "x-goog-api-key": self._key})
+        for attempt in (1, 2):
+            try:
+                with urllib.request.urlopen(request, timeout=20) as response:
+                    return json.loads(response.read())
+            except urllib.error.HTTPError as error:
+                failure = f"GeminiHTTP{error.code}"  # the code only, never the response text
+                if error.code < 500:
+                    break
+            except (OSError, HTTPException):
+                failure = "GeminiUnreachable"
+            except ValueError:
+                failure = "InvalidGeminiResponse"
+            if attempt == 1:
+                time.sleep(1)
+        raise DependencyError(failure)
+
+    def write(self, masked_text, team, correction=None):
+        """Return (raw text, guardrail status)."""
+        text, masked_in = self.guardrail.check(masked_text, "INPUT") if self.guardrail else (masked_text, False)
+        response = self.post({
+            "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
+            "contents": [{"role": "user", "parts": [
+                {"text": f"<dispute>\n{text}\n</dispute>"}, {"text": _request(team, correction)}]}],
+            "generationConfig": {
+                "maxOutputTokens": MAX_TOKENS, "responseMimeType": "application/json",
+                "responseJsonSchema": _schema(team)},
+            "safetySettings": [{"category": f"HARM_CATEGORY_{c}", "threshold": "BLOCK_MEDIUM_AND_ABOVE"}
+                               for c in self.CATEGORIES],
+        })
         try:
-            response = self.client.apply_guardrail(
-                guardrailIdentifier=self.guardrail["guardrailIdentifier"],
-                guardrailVersion=self.guardrail["guardrailVersion"],
-                source="OUTPUT", content=[{"text": {"text": text}}])
-        except (ClientError, BotoCoreError) as error:
-            raise DependencyError(_code(error)) from error
-        return response["action"], sorted(set(_guardrail_actions(response.get("assessments", []))))
+            if response.get("promptFeedback", {}).get("blockReason"):
+                raise GuardrailBlocked("model_safety_blocked")
+            candidate = response["candidates"][0]
+            if candidate.get("finishReason") in self.BLOCKED:
+                raise GuardrailBlocked("model_safety_blocked")
+            answer = "".join(part.get("text", "") for part in candidate.get("content", {}).get("parts", [])
+                             if not part.get("thought"))
+        except (AttributeError, IndexError, KeyError, TypeError) as error:
+            raise DependencyError("InvalidGeminiResponse") from error
+        if not self.guardrail:
+            return answer, "not_enabled"
+        if not answer.strip():
+            return answer, "passed"  # nothing to check, and validation rejects an empty answer
+        answer, masked_out = self.guardrail.check(answer, "OUTPUT")
+        return answer, "masked" if masked_in or masked_out else "passed"

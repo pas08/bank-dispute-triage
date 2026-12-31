@@ -4,7 +4,7 @@
 #   bash scripts/cleanup.sh all        delete the endpoint, pipeline, registry, images and data
 set -euo pipefail
 cd "$(dirname "$0")/.."
-set -a; source config/aws.env; set +a  # the Region
+set -a; source config/settings.env; set +a  # the Region
 export AWS_PAGER=""
 project="${PROJECT:-dispute-triage}"
 scope="${1:-}"

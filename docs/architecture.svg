@@ -35,7 +35,7 @@
     <rect class="b" x="35" y="435" width="110" height="80" rx="6"/><text x="90" y="471" class="t">Card dispute</text><text x="90" y="491" class="s">free text</text>
     <rect class="h" x="185" y="435" width="140" height="80" rx="6"/><text x="255" y="461" class="t">Mask</text><text x="255" y="480" class="s">personal data,</text><text x="255" y="497" class="s">then re-scan</text>
     <rect class="k" x="365" y="435" width="160" height="80" rx="6"/><text x="445" y="461" class="t">Classify team</text><text x="445" y="480" class="s">SageMaker endpoint</text><text x="445" y="497" class="s">team and score</text>
-    <rect class="k" x="565" y="435" width="185" height="80" rx="6"/><text x="657" y="461" class="t">Write summary</text><text x="657" y="480" class="s">Bedrock model behind</text><text x="657" y="497" class="s">Bedrock Guardrails</text>
+    <rect class="k" x="565" y="435" width="185" height="80" rx="6"/><text x="657" y="461" class="t">Write summary</text><text x="657" y="480" class="s">Google Gemini, checked by</text><text x="657" y="497" class="s">Bedrock Guardrails</text>
     <rect class="h" x="790" y="435" width="175" height="80" rx="6"/><text x="877" y="461" class="t">Validate</text><text x="877" y="480" class="s">fields, facts, safety,</text><text x="877" y="497" class="s">personal data</text>
     <rect class="b" x="1005" y="435" width="205" height="80" rx="6"/><text x="1107" y="461" class="t">Routed to the team</text><text x="1107" y="480" class="s">fraud, merchant, ATM and</text><text x="1107" y="497" class="s">cash, or fees and billing</text>
     <rect class="x" x="365" y="615" width="600" height="70" rx="6"/><text x="665" y="643" class="t">Manual review by the card team</text><text x="665" y="664" class="s">Unsafe or invalid text is replaced by a template note. The predicted team is kept when there is one.</text>
@@ -43,5 +43,5 @@
   <path class="l" d="M145 475H183"/><path class="l" d="M325 475H363"/><path class="l" d="M525 475H563"/><path class="l" d="M750 475H788"/><path class="l" d="M965 475H1003"/>
   <path class="f" d="M255 515V650H363"/><path class="f" d="M445 515V613"/><path class="f" d="M657 515V613"/><path class="f" d="M877 515V613"/>
   <text x="245" y="570" class="s" text-anchor="end">masking failed</text>
-  <text x="455" y="560" class="s">unavailable or</text><text x="455" y="577" class="s">low confidence</text><text x="667" y="560" class="s">unavailable or</text><text x="667" y="577" class="s">blocked by guardrail</text><text x="887" y="560" class="s">unsafe, or invalid</text><text x="887" y="577" class="s">after one retry</text>
+  <text x="455" y="560" class="s">unavailable or</text><text x="455" y="577" class="s">low confidence</text><text x="667" y="560" class="s">unavailable or</text><text x="667" y="577" class="s">blocked by a filter</text><text x="887" y="560" class="s">unsafe, or invalid</text><text x="887" y="577" class="s">after one retry</text>
 </svg>
