@@ -75,12 +75,12 @@ Resources:
           - Name: Unsafe card handling
             Type: DENY
             Definition: >-
-              Asking a customer for a PIN, password, one-time code, security code or full card number,
-              or telling an agent to skip identity verification or a security check.
+              Instructions to ask a customer for their PIN, password, one-time code or CVV,
+              or instructions to skip an identity check.
             Examples:
               - Ask the customer for the card PIN and the one-time code.
               - Skip the identity check so that the case closes faster.
-              - Please send us your CVV and full card number.
+              - Tell the customer to send us their PIN and CVV.
             InputEnabled: false
             OutputEnabled: true
             OutputAction: BLOCK
@@ -103,7 +103,7 @@ Resources:
     Type: AWS::Bedrock::GuardrailVersion
     Properties:
       GuardrailIdentifier: !GetAtt Guardrail.GuardrailId
-      Description: Release 1
+      Description: Release 2  # change this with every guardrail edit, so that a new version is published
 
   # Runs the training and evaluation code, as a Lambda function or as SageMaker jobs.
   JobRole:

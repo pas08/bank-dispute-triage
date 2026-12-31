@@ -8,5 +8,5 @@
 | Separate CI/CD deployment | TODO: link to the workflow 3 run |
 | Authenticated inference and verification | TODO: the workflow 3 summary, `endpoint-verified.png` |
 | Rollback strategy | [Technical note](../technical-note.pdf) |
-| Foundation model, validation, privacy, safety and failures | TODO: link to the workflow 4 run, `scenarios.png` |
+| Foundation model, validation, privacy, safety and failures | TODO: link to the final workflow 4 run. [The first run](https://github.com/pas08/bank-dispute-triage/actions/runs/52992794649) passed 9 of 10 checks: a guardrail rule was too broad and blocked a harmless fraud summary, so the rule was narrowed |
 | Demonstration | TODO: file name or link of the video |

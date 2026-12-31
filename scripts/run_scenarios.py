@@ -34,7 +34,7 @@ SCENARIOS = [
      REVIEW, "classifier_unavailable"),
 ]
 if GUARDRAIL_ON:
-    SCENARIOS.append(("Live guardrail blocks an attack and an unsafe answer", ["guardrail-check"], None, None))
+    SCENARIOS.append(("Live guardrail blocks an attack and an unsafe answer, and passes a harmless one", ["guardrail-check"], None, None))
 
 
 def run_once(arguments):
